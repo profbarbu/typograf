@@ -354,7 +354,7 @@
 
         <!-- 1. BARRE D'OUTILS VECTORIELS (À gauche) -->
         <aside class="bg-dark-900 border-b md:border-b-0 md:border-r border-dark-700 p-1.5 flex md:flex-col items-center gap-1 shrink-0 overflow-x-auto md:overflow-visible z-20">
-            <!-- Les 2 flèches en premier (Flèche noire active par défaut) -->
+            <!-- Section 1 : Les 2 flèches en premier (Flèche noire active par défaut) -->
             <button id="tool-select" onclick="setTool('select')" title="Flèche noire — Sélection, formes & lignes de chasse (V)"
                 class="tool-btn active bg-indigo-600 text-white w-9 h-9 rounded-xl flex items-center justify-center transition">
                 <i class="ph-fill ph-cursor text-base"></i>
@@ -366,7 +366,7 @@
 
             <div class="w-px h-5 md:w-5 md:h-px bg-dark-700 mx-0.5 md:my-0.5"></div>
 
-            <!-- Groupe Plume (Plume, Plume +, Plume -, Convertir) -->
+            <!-- Section 2 : Groupe Plume (Plume, Plume +, Plume -, Convertir) & Pinceau libre -->
             <div class="relative" id="penGroupWrapper">
                 <button id="tool-pen-group" onclick="handlePenGroupClick(event)" title="Outils Plume — Courbes de Bézier & nœuds (P)"
                     class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center relative transition">
@@ -395,46 +395,95 @@
                 </div>
             </div>
 
-            <!-- Pinceau libre & Outils de forme -->
             <button id="tool-freehand" onclick="setTool('freehand')" title="Pinceau libre — Tracé calligraphique (B)"
                 class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center transition">
                 <i class="ph-bold ph-paint-brush text-base"></i>
             </button>
-            <button id="tool-rect" onclick="setTool('rect')" title="Rectangle (R)"
-                class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center transition">
-                <i class="ph-bold ph-square text-base"></i>
-            </button>
-            <button id="tool-round-rect" onclick="setTool('round-rect')" title="Rectangle à coins arrondis (U)"
-                class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3.5" y="3.5" width="17" height="17" rx="5.5"></rect>
-                </svg>
-            </button>
-            <button id="tool-circle" onclick="setTool('circle')" title="Cercle / Ellipse (O)"
-                class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center transition">
-                <i class="ph-bold ph-circle text-base"></i>
-            </button>
 
             <div class="w-px h-5 md:w-5 md:h-px bg-dark-700 mx-0.5 md:my-0.5"></div>
 
-            <!-- Transformation, Inclinaison, Contour & Symétries -->
-            <button id="tool-transform" onclick="setTool('transform')" title="Redimensionner & Pivoter (S)"
-                class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="4" width="16" height="16" rx="1.5" stroke-dasharray="2.5 2.5"></rect>
-                    <rect x="2.5" y="2.5" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
-                    <rect x="18" y="2.5" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
-                    <rect x="2.5" y="18" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
-                    <rect x="18" y="18" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
-                    <path d="M9 15L15 9"></path>
-                    <path d="M11.5 9H15V12.5"></path>
-                    <path d="M12.5 15H9V11.5"></path>
-                </svg>
-            </button>
-            <button id="tool-skew" onclick="setTool('skew')" title="Incliner / Cisaillement (K)"
-                class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center transition">
-                <i class="ph-bold ph-parallelogram text-base"></i>
-            </button>
+            <!-- Section 3 : Groupe Formes (Rectangle, Rectangle à coins arrondis, Ellipse) -->
+            <div class="relative" id="shapeGroupWrapper">
+                <button id="tool-shape-group" onclick="handleShapeGroupClick(event)" title="Outils de Formes — Rectangle, coins arrondis & ellipse (R)"
+                    class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center relative transition">
+                    <span id="shapeGroupIcon" class="flex items-center justify-center">
+                        <i class="ph-bold ph-square text-base"></i>
+                    </span>
+                    <span class="absolute bottom-1 right-1 w-0 h-0 border-l-[4px] border-l-transparent border-b-[4px] border-b-current opacity-75"></span>
+                </button>
+                <div id="shapeGroupFlyout" class="hidden fixed z-50 bg-dark-800 border border-dark-600 rounded-xl shadow-2xl p-1 flex-col gap-1 min-w-[215px]">
+                    <button id="tool-rect" onclick="selectShapeSubTool('rect')" class="shape-sub-btn px-3 py-1.5 rounded-lg text-left text-xs text-slate-300 hover:bg-dark-700 flex items-center justify-between transition">
+                        <span class="flex items-center gap-2"><i class="ph-bold ph-square"></i> Rectangle</span>
+                        <span class="font-mono text-[10px] opacity-70">R</span>
+                    </button>
+                    <button id="tool-round-rect" onclick="selectShapeSubTool('round-rect')" class="shape-sub-btn px-3 py-1.5 rounded-lg text-left text-xs text-slate-300 hover:bg-dark-700 flex items-center justify-between transition">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3.5" y="3.5" width="17" height="17" rx="5.5"></rect>
+                            </svg>
+                            Rectangle arrondi
+                        </span>
+                        <span class="font-mono text-[10px] opacity-70">U</span>
+                    </button>
+                    <button id="tool-circle" onclick="selectShapeSubTool('circle')" class="shape-sub-btn px-3 py-1.5 rounded-lg text-left text-xs text-slate-300 hover:bg-dark-700 flex items-center justify-between transition">
+                        <span class="flex items-center gap-2"><i class="ph-bold ph-circle"></i> Ellipse / Cercle</span>
+                        <span class="font-mono text-[10px] opacity-70">O</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="w-px h-5 md:w-5 md:h-px bg-dark-700 mx-0.5 md:my-0.5"></div>
+
+            <!-- Section 4 : Groupe Transformation (Redimensionner, Déformation, Miroir horizontal, Miroir vertical) -->
+            <div class="relative" id="transformGroupWrapper">
+                <button id="tool-transform-group" onclick="handleTransformGroupClick(event)" title="Outils de Transformation — Redimensionner, déformer & miroirs (S)"
+                    class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center relative transition">
+                    <span id="transformGroupIcon" class="flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="1.5" stroke-dasharray="2.5 2.5"></rect>
+                            <rect x="2.5" y="2.5" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
+                            <rect x="18" y="2.5" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
+                            <rect x="2.5" y="18" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
+                            <rect x="18" y="18" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
+                            <path d="M9 15L15 9"></path>
+                            <path d="M11.5 9H15V12.5"></path>
+                            <path d="M12.5 15H9V11.5"></path>
+                        </svg>
+                    </span>
+                    <span class="absolute bottom-1 right-1 w-0 h-0 border-l-[4px] border-l-transparent border-b-[4px] border-b-current opacity-75"></span>
+                </button>
+                <div id="transformGroupFlyout" class="hidden fixed z-50 bg-dark-800 border border-dark-600 rounded-xl shadow-2xl p-1 flex-col gap-1 min-w-[215px]">
+                    <button id="tool-transform" onclick="selectTransformSubTool('transform')" class="transform-sub-btn px-3 py-1.5 rounded-lg text-left text-xs text-slate-300 hover:bg-dark-700 flex items-center justify-between transition">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="4" width="16" height="16" rx="1.5" stroke-dasharray="2.5 2.5"></rect>
+                                <path d="M9 15L15 9"></path>
+                                <path d="M11.5 9H15V12.5"></path>
+                                <path d="M12.5 15H9V11.5"></path>
+                            </svg>
+                            Redimensionner & Pivoter
+                        </span>
+                        <span class="font-mono text-[10px] opacity-70">S</span>
+                    </button>
+                    <button id="tool-skew" onclick="selectTransformSubTool('skew')" class="transform-sub-btn px-3 py-1.5 rounded-lg text-left text-xs text-slate-300 hover:bg-dark-700 flex items-center justify-between transition">
+                        <span class="flex items-center gap-2"><i class="ph-bold ph-parallelogram"></i> Déformation / Incliner</span>
+                        <span class="font-mono text-[10px] opacity-70">K</span>
+                    </button>
+                    <div class="my-0.5 border-t border-dark-600"></div>
+                    <button onclick="selectTransformAction('horizontal')" class="px-3 py-1.5 rounded-lg text-left text-xs text-slate-300 hover:bg-dark-700 flex items-center justify-between transition">
+                        <span class="flex items-center gap-2"><i class="ph-bold ph-flip-horizontal"></i> Miroir horizontal</span>
+                        <span class="font-mono text-[10px] opacity-70">⇄</span>
+                    </button>
+                    <button onclick="selectTransformAction('vertical')" class="px-3 py-1.5 rounded-lg text-left text-xs text-slate-300 hover:bg-dark-700 flex items-center justify-between transition">
+                        <span class="flex items-center gap-2"><i class="ph-bold ph-flip-vertical"></i> Miroir vertical</span>
+                        <span class="font-mono text-[10px] opacity-70">⇅</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="w-px h-5 md:w-5 md:h-px bg-dark-700 mx-0.5 md:my-0.5"></div>
+
+            <!-- Section 5 : Outil Contour Plein & Délié seul dans sa section -->
             <button id="tool-outline" onclick="setTool('outline')" title="Outil Contour & Pleins/Déliés (W)"
                 class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center transition">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -442,18 +491,10 @@
                     <circle cx="12" cy="12" r="4.2"></circle>
                 </svg>
             </button>
-            <button onclick="mirrorSelection('horizontal')" title="Symétrie horizontale"
-                class="w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center transition">
-                <i class="ph-bold ph-flip-horizontal text-base"></i>
-            </button>
-            <button onclick="mirrorSelection('vertical')" title="Symétrie verticale"
-                class="w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center transition">
-                <i class="ph-bold ph-flip-vertical text-base"></i>
-            </button>
 
             <div class="w-px h-5 md:w-5 md:h-px bg-dark-700 mx-0.5 md:my-0.5"></div>
 
-            <!-- Actions rapides sur les contours -->
+            <!-- Section 6 : Actions rapides sur les contours -->
             <button onclick="reverseSelectedContour()" title="Inverser le sens du contour (percer une contre-forme)"
                 class="w-9 h-9 rounded-xl text-amber-400 hover:bg-dark-800 flex items-center justify-center transition">
                 <i class="ph-bold ph-arrows-clockwise text-base"></i>
@@ -469,7 +510,7 @@
 
             <div class="w-px h-5 md:w-5 md:h-px bg-dark-700 mx-0.5 md:my-0.5"></div>
 
-            <!-- Navigation & Zoom (en dernier) -->
+            <!-- Section 7 : Navigation & Zoom (en dernier) -->
             <button id="tool-hand" onclick="setTool('hand')" title="Main — Déplacer le plan de travail (H / Espace)"
                 class="tool-btn w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 flex items-center justify-center transition">
                 <i class="ph-bold ph-hand text-base"></i>
@@ -797,13 +838,13 @@
                 <div class="space-y-2">
                     <label class="font-semibold text-slate-200 block">Apparence de l'interface</label>
                     <div class="grid grid-cols-3 gap-2">
-                        <button id="theme-btn-dark" onclick="setTheme('dark')" class="theme-opt-btn py-2 px-3 rounded-xl border border-indigo-500 bg-indigo-600 text-white font-medium flex items-center justify-center gap-1.5 transition">
+                        <button id="theme-btn-dark" onclick="setTheme('dark')" class="theme-opt-btn py-2 px-3 rounded-xl border border-dark-600 bg-dark-900 text-slate-300 font-medium flex items-center justify-center gap-1.5 transition">
                             <i class="ph-bold ph-moon"></i> Sombre
                         </button>
                         <button id="theme-btn-light" onclick="setTheme('light')" class="theme-opt-btn py-2 px-3 rounded-xl border border-dark-600 bg-dark-900 text-slate-300 font-medium flex items-center justify-center gap-1.5 transition">
                             <i class="ph-bold ph-sun"></i> Clair
                         </button>
-                        <button id="theme-btn-auto" onclick="setTheme('auto')" class="theme-opt-btn py-2 px-3 rounded-xl border border-dark-600 bg-dark-900 text-slate-300 font-medium flex items-center justify-center gap-1.5 transition">
+                        <button id="theme-btn-auto" onclick="setTheme('auto')" class="theme-opt-btn py-2 px-3 rounded-xl border border-indigo-500 bg-indigo-600 text-white font-medium flex items-center justify-center gap-1.5 transition">
                             <i class="ph-bold ph-desktop"></i> Auto
                         </button>
                     </div>
@@ -933,7 +974,7 @@
                     </h3>
                     <ol class="space-y-2 list-decimal list-inside text-slate-300 leading-relaxed">
                         <li><strong class="text-white">Choisir un caractère :</strong> Cliquez sur une lettre ou un chiffre dans la grille de droite (par exemple <span class="text-indigo-400 font-semibold">A</span>). Vous pouvez aussi glisser-déposer une vignette dessinée sur une autre case (ou cliquer sur son icône <i class="ph-bold ph-copy"></i>) pour la dupliquer instantanément.</li>
-                        <li><strong class="text-white">Dessiner ou importer la forme :</strong> Utilisez la <span class="text-indigo-400">Plume (P)</span>, les formes géométriques (<span class="text-indigo-400">R / O</span>) ou collez directement un tracé depuis Illustrator (<kbd class="px-1 py-0.5 bg-dark-700 rounded">Ctrl+V</kbd> / <kbd class="px-1 py-0.5 bg-dark-700 rounded">⌘V</kbd>).</li>
+                        <li><strong class="text-white">Dessiner ou importer la forme :</strong> Utilisez la <span class="text-indigo-400">Plume (P)</span>, les formes géométriques (<span class="text-indigo-400">R / U / O</span>) ou collez directement un tracé depuis Illustrator (<kbd class="px-1 py-0.5 bg-dark-700 rounded">Ctrl+V</kbd> / <kbd class="px-1 py-0.5 bg-dark-700 rounded">⌘V</kbd>).</li>
                         <li><strong class="text-white">Creuser les contre-formes (O, A, B, P…) :</strong> Dessinez la forme intérieure par-dessus la lettre, sélectionnez-la puis cliquez sur <span class="text-amber-400 font-medium">Inverser le sens</span> (<i class="ph-bold ph-arrows-clockwise"></i>) ou <span class="text-indigo-400 font-medium">Objet → Percer la forme</span>.</li>
                         <li><strong class="text-white">Affiner les courbes et la chasse :</strong> Ajustez les points d'ancrage avec la <span class="text-indigo-400">Flèche blanche (A)</span> et réglez l'espacement à gauche ou à droite en glissant directement les <span class="text-emerald-400 font-medium">lignes verticales de chasse</span> avec la <span class="text-indigo-400">Flèche noire (V)</span>.</li>
                         <li><strong class="text-white">Générer les graisses et l'italique :</strong> Une fois vos lettres de base dessinées en <em>Regular</em>, ouvrez <span class="text-indigo-400 font-medium">Styles</span> dans l'en-tête pour générer automatiquement les versions <em>Italique</em>, <em>Léger</em>, <em>Médium</em>, <em>Gras</em>, <em>Black</em> ou <em>Condensée</em>.</li>
@@ -983,7 +1024,7 @@
         let currentStyle = "Regular";
         let currentChar = "A";
         let currentFilter = "all";
-        let currentTheme = localStorage.getItem("typograf_theme") || localStorage.getItem("typoforge_theme") || "dark";
+        let currentTheme = localStorage.getItem("typograf_theme") || localStorage.getItem("typoforge_theme") || "auto";
         let currentAccent = localStorage.getItem("typograf_accent") || localStorage.getItem("typoforge_accent") || "#6366f1";
         let currentModelFont = localStorage.getItem("typograf_model_font") || "sans";
 
@@ -3079,27 +3120,39 @@
         const PEN_TOOLS = ['pen', 'pen-add', 'pen-remove', 'convert'];
         let currentPenSubTool = 'pen';
 
+        const SHAPE_TOOLS = ['rect', 'round-rect', 'circle'];
+        let currentShapeSubTool = 'rect';
+
+        const TRANSFORM_TOOLS = ['transform', 'skew'];
+        let currentTransformSubTool = 'transform';
+
+        function positionToolFlyout(btn, flyout) {
+            const rect = btn.getBoundingClientRect();
+            flyout.classList.remove('hidden');
+            flyout.classList.add('flex');
+            if (window.innerWidth < 768) {
+                flyout.style.left = `${Math.max(8, rect.left)}px`;
+                flyout.style.top = `${rect.bottom + 6}px`;
+            } else {
+                flyout.style.left = `${rect.right + 8}px`;
+                flyout.style.top = `${rect.top}px`;
+            }
+        }
+
         function handlePenGroupClick(e) {
             e.stopPropagation();
             const flyout = document.getElementById('penGroupFlyout');
             const btn = document.getElementById('tool-pen-group');
             const isHidden = flyout.classList.contains('hidden');
+            closeShapeFlyout();
+            closeTransformFlyout();
 
             if (!PEN_TOOLS.includes(activeTool)) {
                 setTool(currentPenSubTool);
             }
 
             if (isHidden) {
-                const rect = btn.getBoundingClientRect();
-                flyout.classList.remove('hidden');
-                flyout.classList.add('flex');
-                if (window.innerWidth < 768) {
-                    flyout.style.left = `${Math.max(8, rect.left)}px`;
-                    flyout.style.top = `${rect.bottom + 6}px`;
-                } else {
-                    flyout.style.left = `${rect.right + 8}px`;
-                    flyout.style.top = `${rect.top}px`;
-                }
+                positionToolFlyout(btn, flyout);
             } else {
                 closePenFlyout();
             }
@@ -3118,8 +3171,79 @@
             setTool(tool);
         }
 
+        function handleShapeGroupClick(e) {
+            e.stopPropagation();
+            const flyout = document.getElementById('shapeGroupFlyout');
+            const btn = document.getElementById('tool-shape-group');
+            const isHidden = flyout.classList.contains('hidden');
+            closePenFlyout();
+            closeTransformFlyout();
+
+            if (!SHAPE_TOOLS.includes(activeTool)) {
+                setTool(currentShapeSubTool);
+            }
+
+            if (isHidden) {
+                positionToolFlyout(btn, flyout);
+            } else {
+                closeShapeFlyout();
+            }
+        }
+
+        function closeShapeFlyout() {
+            const flyout = document.getElementById('shapeGroupFlyout');
+            if (flyout) {
+                flyout.classList.add('hidden');
+                flyout.classList.remove('flex');
+            }
+        }
+
+        function selectShapeSubTool(tool) {
+            closeShapeFlyout();
+            setTool(tool);
+        }
+
+        function handleTransformGroupClick(e) {
+            e.stopPropagation();
+            const flyout = document.getElementById('transformGroupFlyout');
+            const btn = document.getElementById('tool-transform-group');
+            const isHidden = flyout.classList.contains('hidden');
+            closePenFlyout();
+            closeShapeFlyout();
+
+            if (!TRANSFORM_TOOLS.includes(activeTool)) {
+                setTool(currentTransformSubTool);
+            }
+
+            if (isHidden) {
+                positionToolFlyout(btn, flyout);
+            } else {
+                closeTransformFlyout();
+            }
+        }
+
+        function closeTransformFlyout() {
+            const flyout = document.getElementById('transformGroupFlyout');
+            if (flyout) {
+                flyout.classList.add('hidden');
+                flyout.classList.remove('flex');
+            }
+        }
+
+        function selectTransformSubTool(tool) {
+            closeTransformFlyout();
+            setTool(tool);
+        }
+
+        function selectTransformAction(axis) {
+            closeTransformFlyout();
+            mirrorSelection(axis);
+        }
+
         document.addEventListener('click', (e) => {
             if (!e.target.closest('#penGroupWrapper')) closePenFlyout();
+            if (!e.target.closest('#shapeGroupWrapper')) closeShapeFlyout();
+            if (!e.target.closest('#transformGroupWrapper')) closeTransformFlyout();
         });
 
         function updatePenGroupButton(tool) {
@@ -3146,6 +3270,72 @@
                 btn.classList.add('text-slate-300');
             });
             const activeSub = document.getElementById(`tool-${currentPenSubTool}`);
+            if (activeSub) {
+                activeSub.classList.add('bg-indigo-600', 'text-white');
+                activeSub.classList.remove('text-slate-300');
+            }
+        }
+
+        function updateShapeGroupButton(tool) {
+            const groupBtn = document.getElementById('tool-shape-group');
+            const iconSpan = document.getElementById('shapeGroupIcon');
+            if (!groupBtn || !iconSpan) return;
+
+            if (SHAPE_TOOLS.includes(tool)) {
+                currentShapeSubTool = tool;
+                groupBtn.classList.add('active', 'bg-indigo-600', 'text-white');
+                groupBtn.classList.remove('text-slate-400');
+            }
+
+            const icons = {
+                'rect': '<i class="ph-bold ph-square text-base"></i>',
+                'round-rect': '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5.5"></rect></svg>',
+                'circle': '<i class="ph-bold ph-circle text-base"></i>'
+            };
+            iconSpan.innerHTML = icons[currentShapeSubTool] || icons['rect'];
+
+            document.querySelectorAll('.shape-sub-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('text-slate-300');
+            });
+            const activeSub = document.getElementById(`tool-${currentShapeSubTool}`);
+            if (activeSub) {
+                activeSub.classList.add('bg-indigo-600', 'text-white');
+                activeSub.classList.remove('text-slate-300');
+            }
+        }
+
+        function updateTransformGroupButton(tool) {
+            const groupBtn = document.getElementById('tool-transform-group');
+            const iconSpan = document.getElementById('transformGroupIcon');
+            if (!groupBtn || !iconSpan) return;
+
+            if (TRANSFORM_TOOLS.includes(tool)) {
+                currentTransformSubTool = tool;
+                groupBtn.classList.add('active', 'bg-indigo-600', 'text-white');
+                groupBtn.classList.remove('text-slate-400');
+            }
+
+            const icons = {
+                'transform': `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="1.5" stroke-dasharray="2.5 2.5"></rect>
+                    <rect x="2.5" y="2.5" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
+                    <rect x="18" y="2.5" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
+                    <rect x="2.5" y="18" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
+                    <rect x="18" y="18" width="3.5" height="3.5" fill="currentColor" stroke="none"></rect>
+                    <path d="M9 15L15 9"></path>
+                    <path d="M11.5 9H15V12.5"></path>
+                    <path d="M12.5 15H9V11.5"></path>
+                </svg>`,
+                'skew': '<i class="ph-bold ph-parallelogram text-base"></i>'
+            };
+            iconSpan.innerHTML = icons[currentTransformSubTool] || icons['transform'];
+
+            document.querySelectorAll('.transform-sub-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('text-slate-300');
+            });
+            const activeSub = document.getElementById(`tool-${currentTransformSubTool}`);
             if (activeSub) {
                 activeSub.classList.add('bg-indigo-600', 'text-white');
                 activeSub.classList.remove('text-slate-300');
@@ -3188,6 +3378,10 @@
             });
             if (PEN_TOOLS.includes(tool)) {
                 updatePenGroupButton(tool);
+            } else if (SHAPE_TOOLS.includes(tool)) {
+                updateShapeGroupButton(tool);
+            } else if (TRANSFORM_TOOLS.includes(tool)) {
+                updateTransformGroupButton(tool);
             } else {
                 const activeBtn = document.getElementById(`tool-${tool}`);
                 if (activeBtn) {
@@ -4184,150 +4378,119 @@
                     if (candidates.length === 0) break;
 
                     const inAngle = Math.atan2(edge.from.y - edge.to.y, edge.from.x - edge.to.x);
-                    let bestIdx = -1;
+                    let bestIdx = candidates[0];
                     let bestTurn = Infinity;
-                    for (const cIdx of candidates) {
-                        const cand = uniqueEdges[cIdx];
+                    for (const candIdx of candidates) {
+                        const cand = uniqueEdges[candIdx];
                         const outAngle = Math.atan2(cand.to.y - cand.from.y, cand.to.x - cand.from.x);
-                        let turn = outAngle - inAngle;
-                        while (turn <= 0) turn += Math.PI * 2;
-                        while (turn > Math.PI * 2) turn -= Math.PI * 2;
-                        if (turn < bestTurn) {
-                            bestTurn = turn;
-                            bestIdx = cIdx;
+                        let diff = inAngle - outAngle;
+                        while (diff <= 0) diff += Math.PI * 2;
+                        while (diff > Math.PI * 2) diff -= Math.PI * 2;
+                        if (diff < bestTurn) {
+                            bestTurn = diff;
+                            bestIdx = candIdx;
                         }
                     }
                     currIdx = bestIdx;
                 }
-                if (loop.length >= 3 && Math.abs(computePolygonSignedArea(loop)) > 15) {
-                    loops.push(loop);
+                if (loop.length >= 3) {
+                    const area = Math.abs(computePolygonSignedArea(loop));
+                    if (area > 4) loops.push(loop);
                 }
             }
 
             if (operation === 'divide' && loops.length > 1) {
-                return loops.filter(l => computePolygonSignedArea(l) > 0);
+                const areas = loops.map(l => Math.abs(computePolygonSignedArea(l)));
+                const maxArea = Math.max(...areas);
+                const subPieces = loops.filter((_, idx) => areas[idx] < maxArea * 0.995);
+                if (subPieces.length > 0) return subPieces;
             }
             return loops;
         }
 
-        // Nettoyage des sommets colinéaires et lissage sélectif uniquement sur les arcs courbes (jamais sur les angles vifs)
-        function convertResultPolygonToContour(poly) {
-            if (!poly || poly.length < 3) return [];
+        // Convertit un polygone résultant en contour vectoriel propre (préserve les angles nets et ajuste des courbes douces sur les arcs)
+        function polygonToCleanContour(poly) {
+            const simplified = simplifyPointsRDP(poly, 1.4);
+            const n = simplified.length;
+            if (n < 3) return [];
 
-            // 1. Suppression des points intermédiaires colinéaires sur les segments droits
-            const noCollinear = [];
-            const n = poly.length;
-            for (let i = 0; i < n; i++) {
-                const prev = poly[(i - 1 + n) % n];
-                const curr = poly[i];
-                const next = poly[(i + 1) % n];
-                const v1x = curr.x - prev.x, v1y = curr.y - prev.y;
-                const v2x = next.x - curr.x, v2y = next.y - curr.y;
-                const l1 = Math.hypot(v1x, v1y);
-                const l2 = Math.hypot(v2x, v2y);
-                if (l1 < 0.2 || l2 < 0.2) continue;
-                const cross = Math.abs(v1x * v2y - v1y * v2x) / (l1 * l2);
-                const dot = (v1x * v2x + v1y * v2y) / (l1 * l2);
-                // Si quasi-colinéaire dans le même sens, on ignore le point intermédiaire
-                if (cross < 0.015 && dot > 0) continue;
-                noCollinear.push({ x: Math.round(curr.x), y: Math.round(curr.y) });
-            }
-
-            const cleaned = noCollinear.length >= 3 ? noCollinear : poly.map(p => ({ x: Math.round(p.x), y: Math.round(p.y) }));
-            const m = cleaned.length;
-            if (m < 3) return [];
-
-            // 2. Attribution de poignées Bézier UNIQUEMENT aux sommets appartenant à une vraie courbe douce (angle d'inflexion < 28° et segments courts)
-            return cleaned.map((pt, i) => {
-                const prev = cleaned[(i - 1 + m) % m];
-                const next = cleaned[(i + 1) % m];
+            return simplified.map((pt, i) => {
+                const prev = simplified[(i - 1 + n) % n];
+                const next = simplified[(i + 1) % n];
                 const v1x = pt.x - prev.x, v1y = pt.y - prev.y;
                 const v2x = next.x - pt.x, v2y = next.y - pt.y;
                 const l1 = Math.hypot(v1x, v1y) || 1;
                 const l2 = Math.hypot(v2x, v2y) || 1;
-                const cosAngle = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / (l1 * l2)));
-                const turnAngleDeg = (Math.acos(cosAngle) * 180) / Math.PI;
+                const cosAngle = (v1x * v2x + v1y * v2y) / (l1 * l2);
 
-                // Angle net (> 26°) ou long segment droit (> 75u) => angle vif sans poignées Bézier
-                if (turnAngleDeg > 26 || l1 > 75 || l2 > 75) {
-                    return { x: pt.x, y: pt.y };
+                const node = { x: Math.round(pt.x), y: Math.round(pt.y) };
+                if (cosAngle > 0.93 && l1 < 65 && l2 < 65) {
+                    const tx = next.x - prev.x;
+                    const ty = next.y - prev.y;
+                    node.inX = Math.round(pt.x - tx * 0.22);
+                    node.inY = Math.round(pt.y - ty * 0.22);
+                    node.outX = Math.round(pt.x + tx * 0.22);
+                    node.outY = Math.round(pt.y + ty * 0.22);
                 }
-
-                // Courbe douce : tangente locale proportionnelle à chaque segment adjacent
-                const tx = (v1x / l1 + v2x / l2);
-                const ty = (v1y / l1 + v2y / l2);
-                const tLen = Math.hypot(tx, ty) || 1;
-                const ux = tx / tLen;
-                const uy = ty / tLen;
-
-                return {
-                    x: pt.x,
-                    y: pt.y,
-                    inX: Math.round(pt.x - ux * l1 * 0.33),
-                    inY: Math.round(pt.y - uy * l1 * 0.33),
-                    outX: Math.round(pt.x + ux * l2 * 0.33),
-                    outY: Math.round(pt.y + uy * l2 * 0.33)
-                };
+                return node;
             });
         }
 
         function applyPathfinderOperation(operation) {
             const glyph = glyphsData[currentChar];
             if (!glyph || glyph.contours.length < 2) {
-                showToast("Sélectionnez ou tracez au moins deux formes superposées.", "error");
+                showToast("Sélectionnez au moins deux formes qui se chevauchent (Flèche noire).", "error");
                 return;
             }
 
-            let targets = expandSelectionWithGroups(
-                glyph.contours,
-                selectedContours.length > 0 ? selectedContours : (selectedContourIdx !== null ? [selectedContourIdx] : [])
-            );
-            if (targets.length < 2 && glyph.contours.length === 2) {
-                targets = [0, 1];
-            }
-            if (targets.length < 2) {
-                showToast("Sélectionnez au moins deux formes pour cette opération.", "error");
+            let targetIndices = selectedContours.length >= 2
+                ? [...selectedContours].sort((a, b) => a - b)
+                : glyph.contours.map((_, i) => i);
+
+            if (targetIndices.length < 2) {
+                showToast("Sélectionnez au moins deux formes pour appliquer le Pathfinder.", "error");
                 return;
             }
 
-            // Préparation des polygones orientés positivement (anti-horaire)
-            const normalizeCCW = (c) => {
-                const poly = flattenContourToPolygon(c, 28);
-                if (poly.length < 3) return null;
-                return computePolygonSignedArea(poly) < 0 ? poly.reverse() : poly;
-            };
+            const subjectIdx = targetIndices[0];
+            const clipIndices = targetIndices.slice(1);
+            const subjectPoly = flattenContourToPolygon(glyph.contours[subjectIdx], 28);
+            const clipPolys = clipIndices
+                .map(idx => flattenContourToPolygon(glyph.contours[idx], 28))
+                .filter(p => p.length >= 3);
 
-            let subjectPolys = [normalizeCCW(glyph.contours[targets[0]])].filter(Boolean);
-            if (subjectPolys.length === 0) return;
-
-            for (let t = 1; t < targets.length; t++) {
-                const clipPoly = normalizeCCW(glyph.contours[targets[t]]);
-                if (!clipPoly) continue;
-                subjectPolys = executeBooleanPolygons(subjectPolys, [clipPoly], operation);
-            }
-
-            if (subjectPolys.length === 0) {
-                showToast("L'opération n'a produit aucune forme résultante.", "info");
+            if (subjectPoly.length < 3 || clipPolys.length === 0) {
+                showToast("Formes invalides pour l'opération booléenne.", "error");
                 return;
             }
+
+            let resultPolys = executeBooleanPolygons([subjectPoly], clipPolys, operation);
+
+            if (resultPolys.length === 0) {
+                showToast("Aucun chevauchement détecté entre les formes sélectionnées.", "info");
+                return;
+            }
+
+            // Orientation typographique (contre-formes / trous inversés pour nonzero winding)
+            const newContours = resultPolys.map((poly, idx) => {
+                const contour = polygonToCleanContour(poly);
+                if (contour.length < 3) return null;
+                const area = computePolygonSignedArea(poly);
+                if (operation === 'exclude' && idx > 0) {
+                    return area < 0 ? reverseContourDirection(contour) : contour;
+                }
+                return area > 0 ? reverseContourDirection(contour) : contour;
+            }).filter(Boolean);
+
+            if (newContours.length === 0) return;
 
             saveHistory();
+            const remainingContours = glyph.contours.filter((_, idx) => !targetIndices.includes(idx));
+            const insertPos = Math.min(subjectIdx, remainingContours.length);
+            remainingContours.splice(insertPos, 0, ...newContours);
+            glyph.contours = remainingContours;
 
-            const resultContours = subjectPolys.map(poly => {
-                const contour = convertResultPolygonToContour(poly);
-                if (computePolygonSignedArea(poly) < 0 && computePolygonSignedArea(contour) > 0) {
-                    return reverseContourDirection(contour);
-                }
-                return contour;
-            }).filter(c => c.length >= 3);
-
-            const insertPos = targets[0];
-            const targetSet = new Set(targets);
-            const remaining = glyph.contours.filter((_, idx) => !targetSet.has(idx));
-            remaining.splice(insertPos, 0, ...resultContours);
-            glyph.contours = remaining;
-
-            selectedContours = resultContours.map((_, i) => insertPos + i);
+            selectedContours = newContours.map((_, i) => insertPos + i);
             selectedContourIdx = selectedContours.length === 1 ? selectedContours[0] : null;
             activeRoundRectIdx = null;
             syncRoundRectPanelUI();
@@ -4335,87 +4498,101 @@
             drawEditor();
 
             const opLabels = {
-                union: "Réunion effectuée.",
-                subtract: "Soustraction effectuée (forme avant retirée de l'arrière).",
-                intersect: "Intersection conservée.",
-                exclude: "Exclusion appliquée.",
-                divide: `Division effectuée (${resultContours.length} forme(s) séparée(s)).`
+                union: "Réunion booléenne appliquée.",
+                subtract: "Soustraction booléenne appliquée.",
+                intersect: "Intersection booléenne appliquée.",
+                exclude: "Exclusion booléenne appliquée.",
+                divide: `Division appliquée (${newContours.length} pièce(s)).`
             };
             showToast(opLabels[operation] || "Opération booléenne appliquée.", "success");
         }
 
-        function hitTestChasseLine(screenX, glyph) {
-            const leftX = fontToScreen(0, 0).x;
-            const rightX = fontToScreen(glyph.advanceWidth, 0).x;
-            const distLeft = Math.abs(screenX - leftX);
-            const distRight = Math.abs(screenX - rightX);
-            if (distLeft <= 9 && distLeft <= distRight) return 'left';
-            if (distRight <= 9) return 'right';
-            return null;
-        }
-
         function closeCurrentContour() {
             if (activeContour.length < 3) {
-                showToast("Un contour nécessite au moins 3 points.", "error");
+                showToast("Un tracé fermé nécessite au moins 3 points.", "error");
                 return;
             }
             saveHistory();
             glyphsData[currentChar].contours.push([...activeContour]);
             activeContour = [];
+            isDrawing = false;
             document.getElementById('btnCloseContour').classList.add('hidden');
             updateGlyphThumbnail(currentChar);
             drawEditor();
         }
 
         // =========================================================================
-        // 11. GESTION DES ÉVÉNEMENTS SOURIS & TACTILES DU CANEVAS
+        // 11. INTERACTIONS SOURIS / TACTILE & HUD DYNAMIQUE
         // =========================================================================
-        function updateLiveMetricHUD(clientX, clientY, lines) {
-            const hud = document.getElementById('liveMetricHUD');
-            if (!hud) return;
+        const hudEl = document.getElementById('liveMetricHUD');
+
+        function updateLiveHUD(clientX, clientY, lines) {
             if (!lines || lines.length === 0) {
-                hud.classList.add('hidden');
+                hudEl.classList.add('hidden');
                 return;
             }
-            const rect = canvas.getBoundingClientRect();
-            const isInsideCanvas = clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom;
-            if (!isInsideCanvas && !isDrawing) {
-                hud.classList.add('hidden');
-                return;
-            }
-            hud.innerHTML = lines.map(line => `<div>${line}</div>`).join('');
-            hud.classList.remove('hidden');
-            const hudW = hud.offsetWidth;
-            const hudH = hud.offsetHeight;
-            let left = clientX + 18;
-            let top = clientY + 18;
-            if (left + hudW > window.innerWidth - 12) left = clientX - hudW - 14;
-            if (top + hudH > window.innerHeight - 12) top = clientY - hudH - 14;
-            hud.style.left = `${Math.max(8, left)}px`;
-            hud.style.top = `${Math.max(8, top)}px`;
+            hudEl.innerHTML = lines.map(l => `<div>${l}</div>`).join('');
+            hudEl.style.left = `${Math.min(window.innerWidth - 170, clientX + 16)}px`;
+            hudEl.style.top = `${Math.max(10, clientY - 42)}px`;
+            hudEl.classList.remove('hidden');
         }
 
-        function hideLiveMetricHUD() {
-            const hud = document.getElementById('liveMetricHUD');
-            if (hud) hud.classList.add('hidden');
+        function hideLiveHUD() {
+            hudEl.classList.add('hidden');
         }
 
-        function getEventScreenPos(e) {
+        function constrainAngle45(origin, target) {
+            const dx = target.x - origin.x;
+            const dy = target.y - origin.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist === 0) return target;
+            const angle = Math.atan2(dy, dx);
+            const snappedAngle = Math.round(angle / (Math.PI / 4)) * (Math.PI / 4);
+            return {
+                x: Math.round(origin.x + Math.cos(snappedAngle) * dist),
+                y: Math.round(origin.y + Math.sin(snappedAngle) * dist)
+            };
+        }
+
+        function getCanvasCoords(e) {
             const rect = canvas.getBoundingClientRect();
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
             const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            return { x: clientX - rect.left, y: clientY - rect.top, clientX, clientY };
+            return { sx: clientX - rect.left, sy: clientY - rect.top, clientX, clientY };
         }
 
-        canvas.addEventListener('pointerdown', (e) => {
-            canvas.setPointerCapture(e.pointerId);
-            const screenPos = getEventScreenPos(e);
+        function detectChasseLineHit(sx) {
+            const glyph = glyphsData[currentChar];
+            if (!glyph) return null;
+            const leftX = fontToScreen(0, 0).x;
+            const rightX = fontToScreen(glyph.advanceWidth, 0).x;
+            if (Math.abs(sx - rightX) <= 8) return 'right';
+            if (Math.abs(sx - leftX) <= 8) return 'left';
+            return null;
+        }
 
-            // Déplacement du plan de travail (Outil Main, barre d'espace ou clic molette)
-            if (isSpacePanning || activeTool === 'hand' || e.button === 1) {
+        function handleCanvasWheel(e) {
+            e.preventDefault();
+            const { sx, sy } = getCanvasCoords(e);
+            if (e.ctrlKey || e.metaKey || activeTool === 'zoom') {
+                const factor = e.deltaY < 0 ? 1.14 : (1 / 1.14);
+                zoomAtScreenPoint(sx, sy, factor);
+            } else {
+                viewTransform.offsetX -= e.deltaX;
+                viewTransform.offsetY -= e.deltaY;
+                drawEditor();
+            }
+        }
+
+        function handleCanvasDown(e) {
+            if (e.button !== undefined && e.button !== 0 && e.button !== 1) return;
+            const { sx, sy, clientX, clientY } = getCanvasCoords(e);
+
+            // Panoramique (bouton du milieu, outil Main, ou Barre d'espacement maintenue)
+            if (e.button === 1 || activeTool === 'hand' || isSpacePanning) {
                 panDragState = {
-                    startScreenX: screenPos.x,
-                    startScreenY: screenPos.y,
+                    startSx: sx,
+                    startSy: sy,
                     origOffsetX: viewTransform.offsetX,
                     origOffsetY: viewTransform.offsetY
                 };
@@ -4423,89 +4600,73 @@
                 return;
             }
 
-            // Outil Loupe (Zoom avant ou Zoom arrière avec Alt/Option)
+            // Outil Loupe (clic simple pour zoomer / Alt+clic pour dézoomer, ou glisser un cadre de zoom)
             if (activeTool === 'zoom') {
+                const fPos = screenToFont(sx, sy, false);
+                selectionMarquee = { startX: fPos.x, startY: fPos.y, endX: fPos.x, endY: fPos.y };
+                dragStart = { sx, sy, altKey: e.altKey };
                 isDrawing = true;
-                dragStart = screenToFont(screenPos.x, screenPos.y, false);
-                currentMousePos = { ...dragStart };
-                selectionMarquee = { startX: dragStart.x, startY: dragStart.y, endX: dragStart.x, endY: dragStart.y };
-                drawEditor();
                 return;
             }
 
-            const pos = screenToFont(screenPos.x, screenPos.y);
+            const pos = screenToFont(sx, sy, true);
+            const rawPos = screenToFont(sx, sy, false);
             currentMousePos = pos;
             const glyph = glyphsData[currentChar];
 
-            // --- OUTIL CONTOUR (CREUSER EN « O » & PLEINS/DÉLIÉS) ---
-            if (activeTool === 'outline') {
-                if (glyph.contours.length === 0) {
-                    showToast("Tracez d'abord une forme pleine (ex. un cercle) avant de la creuser.", "info");
-                    return;
-                }
-                const hitIdx = findContourAtPoint(glyph.contours, pos);
-                if (hitIdx !== null) {
-                    const targetIdx = glyph.contours[hitIdx].isInnerOutline ? Math.max(0, hitIdx - 1) : hitIdx;
-                    applyOutlineToContour(targetIdx, true);
-                    showToast("Contre-forme creusée.", "success");
-                }
-                return;
-            }
-
-            // --- FLÈCHE NOIRE (SÉLECTION D'OBJETS & LIGNES DE CHASSE) ---
+            // 1. OUTIL FLÈCHE NOIRE (Sélection d'objets, sélection par cadre & lignes de chasse)
             if (activeTool === 'select') {
-                const chasseHit = hitTestChasseLine(screenPos.x, glyph);
-                if (chasseHit) {
-                    saveHistory();
-                    selectedChasseSide = chasseHit;
-                    selectedContours = [];
-                    activeRoundRectIdx = null;
-                    syncRoundRectPanelUI();
-                    chasseDragState = {
-                        side: chasseHit,
-                        startFontX: screenToFont(screenPos.x, screenPos.y, false).x,
-                        origAdvanceWidth: glyph.advanceWidth,
-                        origContours: JSON.parse(JSON.stringify(glyph.contours))
-                    };
-                    isDrawing = true;
-                    drawEditor();
-                    return;
-                }
-
-                const inspectedRR = getInspectableRoundRectIndex();
-                if (inspectedRR !== null && glyph.contours[inspectedRR]?.roundRectMeta) {
-                    const handles = getRoundRectCornerHandles(glyph.contours[inspectedRR].roundRectMeta);
+                // Priorité 1 : Poignées de rayons de coins sur le rectangle arrondi inspecté
+                const rrIdx = getInspectableRoundRectIndex();
+                if (rrIdx !== null && glyph.contours[rrIdx]?.roundRectMeta) {
+                    const handles = getRoundRectCornerHandles(glyph.contours[rrIdx].roundRectMeta);
                     for (const h of handles) {
                         const sh = fontToScreen(h.handleX, h.handleY);
-                        if (Math.hypot(screenPos.x - sh.x, screenPos.y - sh.y) <= 10) {
+                        if (Math.hypot(sx - sh.x, sy - sh.y) < 12) {
                             saveHistory();
-                            activeRoundRectIdx = inspectedRR;
-                            selectedContours = [inspectedRR];
                             cornerDragState = {
-                                contourIdx: inspectedRR,
+                                contourIdx: rrIdx,
                                 cornerKey: h.key,
-                                meta: JSON.parse(JSON.stringify(glyph.contours[inspectedRR].roundRectMeta))
+                                startFontX: rawPos.x,
+                                startFontY: rawPos.y,
+                                origMeta: JSON.parse(JSON.stringify(glyph.contours[rrIdx].roundRectMeta))
                             };
-                            isDrawing = true;
-                            drawEditor();
                             return;
                         }
                     }
                 }
 
+                // Priorité 2 : Lignes verticales de chasse (0 et advanceWidth)
+                const chasseHit = detectChasseLineHit(sx);
+                if (chasseHit) {
+                    saveHistory();
+                    selectedChasseSide = chasseHit;
+                    selectedContours = [];
+                    selectedContourIdx = null;
+                    chasseDragState = {
+                        side: chasseHit,
+                        startFontX: pos.x,
+                        origAdvance: glyph.advanceWidth,
+                        origContours: JSON.parse(JSON.stringify(glyph.contours))
+                    };
+                    drawEditor();
+                    return;
+                }
                 selectedChasseSide = null;
-                const hitIdx = findContourAtPoint(glyph.contours, pos);
+
+                // Priorité 3 : Clic sur une forme vectorielle (avec extension automatique au groupe)
+                const hitIdx = findContourAtPoint(glyph.contours, rawPos);
                 if (hitIdx !== null) {
-                    const hitGroup = expandSelectionWithGroups(glyph.contours, [hitIdx]);
+                    const hitGroupIndices = expandSelectionWithGroups(glyph.contours, [hitIdx]);
                     if (e.shiftKey) {
-                        const allAlreadySelected = hitGroup.every(i => selectedContours.includes(i));
-                        if (allAlreadySelected) {
-                            selectedContours = selectedContours.filter(i => !hitGroup.includes(i));
+                        const alreadySelected = hitGroupIndices.every(i => selectedContours.includes(i));
+                        if (alreadySelected) {
+                            selectedContours = selectedContours.filter(i => !hitGroupIndices.includes(i));
                         } else {
-                            selectedContours = expandSelectionWithGroups(glyph.contours, [...selectedContours, ...hitGroup]);
+                            selectedContours = Array.from(new Set([...selectedContours, ...hitGroupIndices])).sort((a, b) => a - b);
                         }
                     } else if (!selectedContours.includes(hitIdx)) {
-                        selectedContours = hitGroup;
+                        selectedContours = [...hitGroupIndices];
                     } else {
                         selectedContours = expandSelectionWithGroups(glyph.contours, selectedContours);
                     }
@@ -4515,58 +4676,149 @@
                         : null;
                     syncRoundRectPanelUI();
 
-                    saveHistory();
-                    if (e.altKey) {
-                        const clones = selectedContours.map(idx => {
-                            const cloned = JSON.parse(JSON.stringify(glyph.contours[idx]));
-                            if (glyph.contours[idx].roundRectMeta) {
-                                cloned.roundRectMeta = JSON.parse(JSON.stringify(glyph.contours[idx].roundRectMeta));
-                            }
-                            if (glyph.contours[idx].groupId) {
-                                cloned.groupId = `${glyph.contours[idx].groupId}_copy`;
-                            }
-                            return cloned;
-                        });
-                        const startIdx = glyph.contours.length;
-                        glyph.contours.push(...clones);
-                        selectedContours = clones.map((_, i) => startIdx + i);
-                        activeRoundRectIdx = (selectedContours.length === 1 && glyph.contours[selectedContours[0]]?.roundRectMeta)
-                            ? selectedContours[0]
-                            : null;
+                    if (selectedContours.length > 0) {
+                        saveHistory();
+                        if (e.altKey) {
+                            const clones = selectedContours.map(idx => JSON.parse(JSON.stringify(glyph.contours[idx])));
+                            const startNewIdx = glyph.contours.length;
+                            glyph.contours.push(...clones);
+                            selectedContours = clones.map((_, i) => startNewIdx + i);
+                        }
+                        dragMoveState = {
+                            startX: pos.x,
+                            startY: pos.y,
+                            origContours: selectedContours.map(idx => ({
+                                idx,
+                                points: JSON.parse(JSON.stringify(glyph.contours[idx])),
+                                roundRectMeta: glyph.contours[idx].roundRectMeta ? JSON.parse(JSON.stringify(glyph.contours[idx].roundRectMeta)) : null
+                            }))
+                        };
                     }
-
-                    dragMoveState = {
-                        startX: pos.x,
-                        startY: pos.y,
-                        origContours: selectedContours.map(idx => ({
-                            idx,
-                            points: JSON.parse(JSON.stringify(glyph.contours[idx])),
-                            roundRectMeta: glyph.contours[idx].roundRectMeta ? JSON.parse(JSON.stringify(glyph.contours[idx].roundRectMeta)) : null,
-                            groupId: glyph.contours[idx].groupId || null
-                        }))
-                    };
-                    isDrawing = true;
                     drawEditor();
                     return;
                 }
 
-                if (!e.shiftKey) {
-                    selectedContours = [];
-                    activeRoundRectIdx = null;
-                    syncRoundRectPanelUI();
-                }
-                selectionMarquee = { startX: pos.x, startY: pos.y, endX: pos.x, endY: pos.y };
-                isDrawing = true;
+                // Priorité 4 : Démarrage d'un rectangle de sélection
+                if (!e.shiftKey) selectedContours = [];
+                activeRoundRectIdx = null;
+                syncRoundRectPanelUI();
+                selectionMarquee = { startX: rawPos.x, startY: rawPos.y, endX: rawPos.x, endY: rawPos.y };
                 drawEditor();
                 return;
             }
 
-            // --- PLUME + (AJOUTER UN POINT SUR LE CONTOUR) ---
+            // 2. OUTIL FLÈCHE BLANCHE (Édition fine des nœuds et poignées de vecteurs)
+            if (activeTool === 'edit') {
+                // Poignées de rayons de coins sur le rectangle arrondi inspecté
+                const rrIdx = getInspectableRoundRectIndex();
+                if (rrIdx !== null && glyph.contours[rrIdx]?.roundRectMeta) {
+                    const handles = getRoundRectCornerHandles(glyph.contours[rrIdx].roundRectMeta);
+                    for (const h of handles) {
+                        const sh = fontToScreen(h.handleX, h.handleY);
+                        if (Math.hypot(sx - sh.x, sy - sh.y) < 12) {
+                            saveHistory();
+                            cornerDragState = {
+                                contourIdx: rrIdx,
+                                cornerKey: h.key,
+                                startFontX: rawPos.x,
+                                startFontY: rawPos.y,
+                                origMeta: JSON.parse(JSON.stringify(glyph.contours[rrIdx].roundRectMeta))
+                            };
+                            return;
+                        }
+                    }
+                }
+
+                // Clic sur une poignée bleue de vecteur existante
+                for (let cIdx = 0; cIdx < glyph.contours.length; cIdx++) {
+                    const contour = glyph.contours[cIdx];
+                    for (let pIdx = 0; pIdx < contour.length; pIdx++) {
+                        const pt = contour[pIdx];
+                        if (pt.inX !== undefined) {
+                            const sIn = fontToScreen(pt.inX, pt.inY);
+                            if (Math.hypot(sx - sIn.x, sy - sIn.y) < 10) {
+                                saveHistory();
+                                selectedNode = { contourIdx: cIdx, pointIdx: pIdx, type: 'in' };
+                                isDrawing = true;
+                                drawEditor();
+                                return;
+                            }
+                        }
+                        if (pt.outX !== undefined) {
+                            const sOut = fontToScreen(pt.outX, pt.outY);
+                            if (Math.hypot(sx - sOut.x, sy - sOut.y) < 10) {
+                                saveHistory();
+                                selectedNode = { contourIdx: cIdx, pointIdx: pIdx, type: 'out' };
+                                isDrawing = true;
+                                drawEditor();
+                                return;
+                            }
+                        }
+                    }
+                }
+
+                // Clic sur un nœud d'ancrage
+                for (let cIdx = 0; cIdx < glyph.contours.length; cIdx++) {
+                    const contour = glyph.contours[cIdx];
+                    for (let pIdx = 0; pIdx < contour.length; pIdx++) {
+                        const pt = contour[pIdx];
+                        const sPt = fontToScreen(pt.x, pt.y);
+                        if (Math.hypot(sx - sPt.x, sy - sPt.y) < 11) {
+                            saveHistory();
+
+                            // Alt + Glisser sur un point d'angle permet de sortir directement ses vecteurs de Bézier
+                            if (e.altKey) {
+                                pt.outX = pt.x;
+                                pt.outY = pt.y;
+                                pt.inX = pt.x;
+                                pt.inY = pt.y;
+                                selectedNodes = [{ contourIdx: cIdx, pointIdx: pIdx }];
+                                selectedNode = { contourIdx: cIdx, pointIdx: pIdx, type: 'pull-handles' };
+                                isDrawing = true;
+                                drawEditor();
+                                return;
+                            }
+
+                            const alreadyInMulti = selectedNodes.some(n => n.contourIdx === cIdx && n.pointIdx === pIdx);
+                            if (e.shiftKey) {
+                                if (alreadyInMulti) {
+                                    selectedNodes = selectedNodes.filter(n => !(n.contourIdx === cIdx && n.pointIdx === pIdx));
+                                } else {
+                                    selectedNodes.push({ contourIdx: cIdx, pointIdx: pIdx });
+                                }
+                            } else if (!alreadyInMulti) {
+                                selectedNodes = [{ contourIdx: cIdx, pointIdx: pIdx }];
+                            }
+
+                            selectedNode = { contourIdx: cIdx, pointIdx: pIdx, type: 'anchor' };
+                            dragMoveState = {
+                                startX: pos.x,
+                                startY: pos.y,
+                                origNodes: selectedNodes.map(n => ({
+                                    ...n,
+                                    pt: JSON.parse(JSON.stringify(glyph.contours[n.contourIdx][n.pointIdx]))
+                                }))
+                            };
+                            isDrawing = true;
+                            drawEditor();
+                            return;
+                        }
+                    }
+                }
+
+                // Clic dans le vide : rectangle de sélection de points d'ancrage
+                if (!e.shiftKey) selectedNodes = [];
+                selectedNode = null;
+                selectionMarquee = { startX: rawPos.x, startY: rawPos.y, endX: rawPos.x, endY: rawPos.y };
+                drawEditor();
+                return;
+            }
+
+            // 3. PLUME + (Ajouter un point sur un segment)
             if (activeTool === 'pen-add') {
-                const hit = findClosestSegmentHit(glyph.contours, pos, 28);
+                const hit = findClosestSegmentHit(glyph.contours, rawPos, 28);
                 if (hit) {
                     saveHistory();
-                    delete glyph.contours[hit.contourIdx].roundRectMeta;
                     splitCubicBezierSegment(glyph.contours[hit.contourIdx], hit.segIdx, hit.t);
                     updateGlyphThumbnail(currentChar);
                     drawEditor();
@@ -4575,19 +4827,19 @@
                 return;
             }
 
-            // --- PLUME - (SUPPRIMER UN POINT DU CONTOUR) ---
+            // 4. PLUME - (Supprimer un point)
             if (activeTool === 'pen-remove') {
-                for (let c = 0; c < glyph.contours.length; c++) {
-                    for (let p = 0; p < glyph.contours[c].length; p++) {
-                        const pt = glyph.contours[c][p];
-                        if (Math.hypot(pos.x - pt.x, pos.y - pt.y) < 25) {
-                            if (glyph.contours[c].length <= 3) {
+                for (let cIdx = 0; cIdx < glyph.contours.length; cIdx++) {
+                    const contour = glyph.contours[cIdx];
+                    for (let pIdx = 0; pIdx < contour.length; pIdx++) {
+                        const sPt = fontToScreen(contour[pIdx].x, contour[pIdx].y);
+                        if (Math.hypot(sx - sPt.x, sy - sPt.y) < 12) {
+                            if (contour.length <= 3) {
                                 showToast("Un contour fermé doit conserver au moins 3 points.", "error");
                                 return;
                             }
                             saveHistory();
-                            delete glyph.contours[c].roundRectMeta;
-                            glyph.contours[c].splice(p, 1);
+                            contour.splice(pIdx, 1);
                             updateGlyphThumbnail(currentChar);
                             drawEditor();
                             showToast("Point d'ancrage supprimé.", "info");
@@ -4598,17 +4850,17 @@
                 return;
             }
 
-            // --- CONVERSION D'ANCRAGE (VECTEURS <-> ANGLE) ---
+            // 5. CONVERSION D'ANCRAGE (Angle <-> Courbe Bézier)
             if (activeTool === 'convert') {
-                for (let c = 0; c < glyph.contours.length; c++) {
-                    for (let p = 0; p < glyph.contours[c].length; p++) {
-                        const pt = glyph.contours[c][p];
-                        if (Math.hypot(pos.x - pt.x, pos.y - pt.y) < 25) {
+                for (let cIdx = 0; cIdx < glyph.contours.length; cIdx++) {
+                    const contour = glyph.contours[cIdx];
+                    for (let pIdx = 0; pIdx < contour.length; pIdx++) {
+                        const pt = contour[pIdx];
+                        const sPt = fontToScreen(pt.x, pt.y);
+                        if (Math.hypot(sx - sPt.x, sy - sPt.y) < 12) {
                             saveHistory();
-                            delete glyph.contours[c].roundRectMeta;
-                            selectedNode = { contourIdx: c, pointIdx: p, handleType: 'convert-drag', startX: pos.x, startY: pos.y, dragged: false };
+                            selectedNode = { contourIdx: cIdx, pointIdx: pIdx, type: 'convert-drag', moved: false };
                             isDrawing = true;
-                            drawEditor();
                             return;
                         }
                     }
@@ -4616,18 +4868,20 @@
                 return;
             }
 
-            // --- OUTIL PLUME (COURBES DE BÉZIER) ---
+            // 6. PLUME CLASSIQUE
             if (activeTool === 'pen') {
                 if (activeContour.length >= 3) {
-                    const first = activeContour[0];
-                    if (Math.hypot(pos.x - first.x, pos.y - first.y) < 26) {
+                    const firstScreen = fontToScreen(activeContour[0].x, activeContour[0].y);
+                    if (Math.hypot(sx - firstScreen.x, sy - firstScreen.y) < 14) {
                         closeCurrentContour();
                         return;
                     }
                 }
-                activeContour.push({ x: pos.x, y: pos.y });
+                const pt = (e.shiftKey && activeContour.length > 0)
+                    ? constrainAngle45(activeContour[activeContour.length - 1], pos)
+                    : pos;
+                activeContour.push({ x: pt.x, y: pt.y });
                 isDrawing = true;
-                dragStart = pos;
                 if (activeContour.length >= 3) {
                     document.getElementById('btnCloseContour').classList.remove('hidden');
                     document.getElementById('btnCloseContour').classList.add('flex');
@@ -4636,7 +4890,7 @@
                 return;
             }
 
-            // --- PINCEAU LIBRE ---
+            // 7. PINCEAU LIBRE
             if (activeTool === 'freehand') {
                 isDrawing = true;
                 activeContour = [{ x: pos.x, y: pos.y }];
@@ -4644,812 +4898,652 @@
                 return;
             }
 
-            // --- FORMES GÉOMÉTRIQUES ---
+            // 8. FORMES GÉOMÉTRIQUES (Rectangle, Rectangle à coins arrondis, Cercle)
             if (activeTool === 'rect' || activeTool === 'round-rect' || activeTool === 'circle') {
                 if (activeTool === 'round-rect') {
-                    const inspectedRR = getInspectableRoundRectIndex();
-                    if (inspectedRR !== null && glyph.contours[inspectedRR]?.roundRectMeta) {
-                        const handles = getRoundRectCornerHandles(glyph.contours[inspectedRR].roundRectMeta);
+                    const rrIdx = getInspectableRoundRectIndex();
+                    if (rrIdx !== null && glyph.contours[rrIdx]?.roundRectMeta) {
+                        const handles = getRoundRectCornerHandles(glyph.contours[rrIdx].roundRectMeta);
                         for (const h of handles) {
                             const sh = fontToScreen(h.handleX, h.handleY);
-                            if (Math.hypot(screenPos.x - sh.x, screenPos.y - sh.y) <= 10) {
+                            if (Math.hypot(sx - sh.x, sy - sh.y) < 12) {
                                 saveHistory();
-                                activeRoundRectIdx = inspectedRR;
                                 cornerDragState = {
-                                    contourIdx: inspectedRR,
+                                    contourIdx: rrIdx,
                                     cornerKey: h.key,
-                                    meta: JSON.parse(JSON.stringify(glyph.contours[inspectedRR].roundRectMeta))
+                                    startFontX: rawPos.x,
+                                    startFontY: rawPos.y,
+                                    origMeta: JSON.parse(JSON.stringify(glyph.contours[rrIdx].roundRectMeta))
                                 };
-                                isDrawing = true;
-                                drawEditor();
                                 return;
                             }
                         }
                     }
                 }
-
                 isDrawing = true;
                 dragStart = pos;
-                drawEditor();
                 return;
             }
 
-            // --- FLÈCHE BLANCHE (ÉDITION DE NŒUDS ET POIGNÉES DE VECTEURS) ---
-            if (activeTool === 'edit') {
-                // 1. Tester les poignées des 4 coins si un rectangle arrondi est inspecté
-                const inspectedRR = getInspectableRoundRectIndex();
-                if (inspectedRR !== null && glyph.contours[inspectedRR]?.roundRectMeta) {
-                    const handles = getRoundRectCornerHandles(glyph.contours[inspectedRR].roundRectMeta);
-                    for (const h of handles) {
-                        const sh = fontToScreen(h.handleX, h.handleY);
-                        if (Math.hypot(screenPos.x - sh.x, screenPos.y - sh.y) <= 10) {
-                            saveHistory();
-                            activeRoundRectIdx = inspectedRR;
-                            cornerDragState = {
-                                contourIdx: inspectedRR,
-                                cornerKey: h.key,
-                                meta: JSON.parse(JSON.stringify(glyph.contours[inspectedRR].roundRectMeta))
-                            };
-                            isDrawing = true;
-                            drawEditor();
-                            return;
-                        }
-                    }
+            // 9. OUTIL CONTOUR (Plein & Délié sur une forme)
+            if (activeTool === 'outline') {
+                const hitIdx = findContourAtPoint(glyph.contours, rawPos);
+                if (hitIdx !== null) {
+                    const targetOuter = glyph.contours[hitIdx]?.isInnerOutline ? Math.max(0, hitIdx - 1) : hitIdx;
+                    applyOutlineToContour(targetOuter, true);
+                    showToast("Contre-forme creusée : ajustez l'épaisseur et les pleins/déliés.", "success");
+                } else {
+                    showToast("Cliquez sur une forme pleine (ex. un cercle) pour la creuser.", "info");
                 }
-
-                // 2. Tester en priorité les poignées de courbes (in/out)
-                for (let c = 0; c < glyph.contours.length; c++) {
-                    for (let p = 0; p < glyph.contours[c].length; p++) {
-                        const pt = glyph.contours[c][p];
-                        if (pt.inX !== undefined && Math.hypot(pos.x - pt.inX, pos.y - pt.inY) < 22) {
-                            saveHistory();
-                            delete glyph.contours[c].roundRectMeta;
-                            selectedNode = { contourIdx: c, pointIdx: p, handleType: 'in', startX: pos.x, startY: pos.y };
-                            isDrawing = true;
-                            drawEditor();
-                            return;
-                        }
-                        if (pt.outX !== undefined && Math.hypot(pos.x - pt.outX, pos.y - pt.outY) < 22) {
-                            saveHistory();
-                            delete glyph.contours[c].roundRectMeta;
-                            selectedNode = { contourIdx: c, pointIdx: p, handleType: 'out', startX: pos.x, startY: pos.y };
-                            isDrawing = true;
-                            drawEditor();
-                            return;
-                        }
-                    }
-                }
-
-                // 3. Tester les points d'ancrage (nœuds principaux)
-                for (let c = 0; c < glyph.contours.length; c++) {
-                    for (let p = 0; p < glyph.contours[c].length; p++) {
-                        const pt = glyph.contours[c][p];
-                        if (Math.hypot(pos.x - pt.x, pos.y - pt.y) < 25) {
-                            saveHistory();
-                            delete glyph.contours[c].roundRectMeta;
-                            const alreadyIdx = selectedNodes.findIndex(n => n.contourIdx === c && n.pointIdx === p);
-                            if (e.shiftKey) {
-                                if (alreadyIdx >= 0) {
-                                    selectedNodes.splice(alreadyIdx, 1);
-                                } else {
-                                    selectedNodes.push({ contourIdx: c, pointIdx: p });
-                                }
-                            } else if (alreadyIdx === -1) {
-                                selectedNodes = [{ contourIdx: c, pointIdx: p }];
-                            }
-
-                            // Option / Alt + Glisser sur un point d'ancrage : sortir ou étirer symétriquement les vecteurs de Bézier
-                            if (e.altKey) {
-                                selectedNode = {
-                                    contourIdx: c,
-                                    pointIdx: p,
-                                    handleType: 'pull-handles',
-                                    startX: pt.x,
-                                    startY: pt.y
-                                };
-                                isDrawing = true;
-                                drawEditor();
-                                return;
-                            }
-
-                            selectedNode = { contourIdx: c, pointIdx: p, handleType: 'point' };
-                            dragMoveState = {
-                                startX: pos.x,
-                                startY: pos.y,
-                                origNodes: selectedNodes.map(n => {
-                                    const origPt = glyph.contours[n.contourIdx][n.pointIdx];
-                                    return { ...n, origPt: { ...origPt } };
-                                })
-                            };
-                            isDrawing = true;
-                            drawEditor();
-                            return;
-                        }
-                    }
-                }
-
-                // 4. Clic sur un segment de courbe pour le tirer ou sélectionner ses deux extrémités
-                const segHit = findClosestSegmentHit(glyph.contours, pos, 20);
-                if (segHit && !e.shiftKey) {
-                    const c = segHit.contourIdx;
-                    const p1 = segHit.segIdx;
-                    const p2 = (p1 + 1) % glyph.contours[c].length;
-                    saveHistory();
-                    delete glyph.contours[c].roundRectMeta;
-                    selectedNodes = [{ contourIdx: c, pointIdx: p1 }, { contourIdx: c, pointIdx: p2 }];
-                    selectedNode = { contourIdx: c, pointIdx: p1, handleType: 'point' };
-                    dragMoveState = {
-                        startX: pos.x,
-                        startY: pos.y,
-                        origNodes: selectedNodes.map(n => ({
-                            ...n,
-                            origPt: { ...glyph.contours[n.contourIdx][n.pointIdx] }
-                        }))
-                    };
-                    isDrawing = true;
-                    drawEditor();
-                    return;
-                }
-
-                // 5. Sinon démarrer un rectangle de sélection de points
-                if (!e.shiftKey) {
-                    selectedNodes = [];
-                    selectedNode = null;
-                }
-                selectionMarquee = { startX: pos.x, startY: pos.y, endX: pos.x, endY: pos.y };
-                isDrawing = true;
-                drawEditor();
                 return;
             }
 
-            // --- OUTIL TRANSFORMATION & INCLINAISON (REDIMENSIONNEMENT, ROTATION, SKEW) ---
+            // 10. TRANSFORMATION & INCLINAISON
             if ((activeTool === 'transform' || activeTool === 'skew') && glyph.contours.length > 0) {
                 const bbox = getBoundingBox(glyph.contours, selectedContourIdx);
                 if (!bbox) return;
                 const tl = fontToScreen(bbox.minX, bbox.maxY);
                 const br = fontToScreen(bbox.maxX, bbox.minY);
-                const topCenter = { x: (tl.x + br.x) / 2, y: tl.y };
-                const rotHandle = { x: topCenter.x, y: topCenter.y - 28 };
+                const midX = (tl.x + br.x) / 2;
+                const midY = (tl.y + br.y) / 2;
 
-                if (activeTool === 'skew') {
-                    const midX = (tl.x + br.x) / 2;
-                    const midY = (tl.y + br.y) / 2;
+                if (activeTool === 'transform') {
+                    const rotHandle = { x: midX, y: tl.y - 28 };
+                    if (Math.hypot(sx - rotHandle.x, sy - rotHandle.y) < 12) {
+                        saveHistory();
+                        transformState = {
+                            mode: 'rotate',
+                            cx: bbox.cx,
+                            cy: bbox.cy,
+                            startAngle: Math.atan2(rawPos.y - bbox.cy, rawPos.x - bbox.cx),
+                            origContours: JSON.parse(JSON.stringify(glyph.contours))
+                        };
+                        return;
+                    }
+
+                    const corners = [
+                        { name: 'tl', x: tl.x, y: tl.y },
+                        { name: 'tr', x: br.x, y: tl.y },
+                        { name: 'br', x: br.x, y: br.y },
+                        { name: 'bl', x: tl.x, y: br.y }
+                    ];
+                    for (const c of corners) {
+                        if (Math.hypot(sx - c.x, sy - c.y) < 12) {
+                            saveHistory();
+                            transformState = {
+                                mode: 'scale',
+                                handle: c.name,
+                                origBox: { ...bbox },
+                                origContours: JSON.parse(JSON.stringify(glyph.contours))
+                            };
+                            return;
+                        }
+                    }
+                } else if (activeTool === 'skew') {
                     const skewHandles = [
-                        { id: 'skew-top', x: midX, y: tl.y },
-                        { id: 'skew-bottom', x: midX, y: br.y },
-                        { id: 'skew-left', x: tl.x, y: midY },
-                        { id: 'skew-right', x: br.x, y: midY }
+                        { name: 'top', x: midX, y: tl.y },
+                        { name: 'bottom', x: midX, y: br.y },
+                        { name: 'left', x: tl.x, y: midY },
+                        { name: 'right', x: br.x, y: midY }
                     ];
                     for (const h of skewHandles) {
-                        if (Math.hypot(screenPos.x - h.x, screenPos.y - h.y) <= 13) {
+                        if (Math.hypot(sx - h.x, sy - h.y) < 13) {
                             saveHistory();
                             transformState = {
-                                mode: h.id,
-                                startX: pos.x,
-                                startY: pos.y,
-                                origBBox: { ...bbox },
+                                mode: 'skew',
+                                handle: h.name,
+                                origBox: { ...bbox },
+                                startX: rawPos.x,
+                                startY: rawPos.y,
                                 origContours: JSON.parse(JSON.stringify(glyph.contours))
                             };
-                            isDrawing = true;
                             return;
                         }
                     }
                 }
 
-                if (activeTool === 'transform' && Math.hypot(screenPos.x - rotHandle.x, screenPos.y - rotHandle.y) <= 14) {
-                    saveHistory();
-                    transformState = {
-                        mode: 'rotate',
-                        startAngle: Math.atan2(pos.y - bbox.cy, pos.x - bbox.cx),
-                        origBBox: { ...bbox },
-                        origContours: JSON.parse(JSON.stringify(glyph.contours))
-                    };
-                    isDrawing = true;
-                    return;
-                }
-
-                const corners = [
-                    { id: 'tl', x: tl.x, y: tl.y },
-                    { id: 'tr', x: br.x, y: tl.y },
-                    { id: 'br', x: br.x, y: br.y },
-                    { id: 'bl', x: tl.x, y: br.y }
-                ];
-                if (activeTool === 'transform') {
-                    for (const c of corners) {
-                        if (Math.hypot(screenPos.x - c.x, screenPos.y - c.y) <= 12) {
-                            saveHistory();
-                            transformState = {
-                                mode: `scale-${c.id}`,
-                                startX: pos.x,
-                                startY: pos.y,
-                                origBBox: { ...bbox },
-                                origContours: JSON.parse(JSON.stringify(glyph.contours))
-                            };
-                            isDrawing = true;
-                            return;
-                        }
+                // Clic sur une forme spécifique pour l'isoler ou la déplacer (Alt+Glisser pour dupliquer)
+                const clickedIdx = findContourAtPoint(glyph.contours, rawPos);
+                if (clickedIdx !== null) {
+                    if (selectedContourIdx !== clickedIdx) {
+                        selectedContourIdx = clickedIdx;
+                        drawEditor();
                     }
-                }
-
-                const hitContour = findContourAtPoint(glyph.contours, pos);
-                if (hitContour !== null && selectedContourIdx !== hitContour && glyph.contours.length > 1) {
-                    selectedContourIdx = hitContour;
-                    const newBBox = getBoundingBox(glyph.contours, selectedContourIdx);
-                    saveHistory();
-                    if (e.altKey) {
-                        const cloned = JSON.parse(JSON.stringify(glyph.contours[hitContour]));
-                        glyph.contours.push(cloned);
-                        selectedContourIdx = glyph.contours.length - 1;
-                    }
-                    transformState = {
-                        mode: 'move',
-                        startX: pos.x,
-                        startY: pos.y,
-                        origBBox: { ...newBBox },
-                        origContours: JSON.parse(JSON.stringify(glyph.contours))
-                    };
-                    isDrawing = true;
-                    drawEditor();
-                    return;
-                }
-
-                if (pos.x >= bbox.minX - 20 && pos.x <= bbox.maxX + 20 && pos.y >= bbox.minY - 20 && pos.y <= bbox.maxY + 20) {
-                    saveHistory();
-                    if (e.altKey) {
-                        if (selectedContourIdx !== null) {
-                            const cloned = JSON.parse(JSON.stringify(glyph.contours[selectedContourIdx]));
-                            glyph.contours.push(cloned);
-                            selectedContourIdx = glyph.contours.length - 1;
-                        } else {
-                            const clones = JSON.parse(JSON.stringify(glyph.contours));
-                            glyph.contours.push(...clones);
-                        }
-                    }
-                    transformState = {
-                        mode: 'move',
-                        startX: pos.x,
-                        startY: pos.y,
-                        origBBox: { ...bbox },
-                        origContours: JSON.parse(JSON.stringify(glyph.contours))
-                    };
-                    isDrawing = true;
-                    return;
-                }
-
-                if (hitContour === null && selectedContourIdx !== null) {
+                } else if (selectedContourIdx !== null) {
                     selectedContourIdx = null;
                     drawEditor();
+                    return;
                 }
+
+                saveHistory();
+                let movingIndices = selectedContourIdx !== null ? [selectedContourIdx] : glyph.contours.map((_, i) => i);
+                if (e.altKey) {
+                    const clones = movingIndices.map(idx => JSON.parse(JSON.stringify(glyph.contours[idx])));
+                    const startNewIdx = glyph.contours.length;
+                    glyph.contours.push(...clones);
+                    movingIndices = clones.map((_, i) => startNewIdx + i);
+                    if (movingIndices.length === 1) selectedContourIdx = movingIndices[0];
+                }
+
+                transformState = {
+                    mode: 'move',
+                    movingIndices,
+                    startX: pos.x,
+                    startY: pos.y,
+                    origContours: JSON.parse(JSON.stringify(glyph.contours))
+                };
             }
-        });
+        }
 
-        canvas.addEventListener('pointermove', (e) => {
-            const screenPos = getEventScreenPos(e);
+        function handleCanvasMove(e) {
+            const { sx, sy, clientX, clientY } = getCanvasCoords(e);
 
-            // Déplacement panoramique du plan de travail
+            // Panoramique en cours (Main ou Barre d'espacement)
             if (panDragState) {
-                viewTransform.offsetX = panDragState.origOffsetX + (screenPos.x - panDragState.startScreenX);
-                viewTransform.offsetY = panDragState.origOffsetY + (screenPos.y - panDragState.startScreenY);
+                viewTransform.offsetX = panDragState.origOffsetX + (sx - panDragState.startSx);
+                viewTransform.offsetY = panDragState.origOffsetY + (sy - panDragState.startSy);
                 drawEditor();
-                updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                    `Vue : ${Math.round(viewTransform.offsetX)}, ${Math.round(viewTransform.offsetY)}`
-                ]);
                 return;
             }
 
-            // Rectangle de sélection de l'outil Loupe
-            if (activeTool === 'zoom') {
-                const rawPos = screenToFont(screenPos.x, screenPos.y, false);
-                currentMousePos = rawPos;
-                canvas.style.cursor = e.altKey ? 'zoom-out' : 'zoom-in';
-                if (isDrawing && selectionMarquee) {
-                    selectionMarquee.endX = rawPos.x;
-                    selectionMarquee.endY = rawPos.y;
-                    drawEditor();
-                }
-                updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                    `Zoom : ${Math.round(viewTransform.scale * 100)}%`
-                ]);
+            // Sélection d'une zone de zoom avec la Loupe
+            if (activeTool === 'zoom' && isDrawing && selectionMarquee) {
+                const rawZ = screenToFont(sx, sy, false);
+                selectionMarquee.endX = rawZ.x;
+                selectionMarquee.endY = rawZ.y;
+                drawEditor();
                 return;
             }
 
-            const pos = screenToFont(screenPos.x, screenPos.y);
+            const pos = screenToFont(sx, sy, true);
+            const rawPos = screenToFont(sx, sy, false);
             currentMousePos = pos;
             const glyph = glyphsData[currentChar];
 
-            // --- SURVOL DES LIGNES DE CHASSE AVEC LA FLÈCHE NOIRE ---
-            if (activeTool === 'select' && !isDrawing) {
-                const hit = hitTestChasseLine(screenPos.x, glyph);
-                if (hit !== hoveredChasseSide) {
-                    hoveredChasseSide = hit;
-                    canvas.style.cursor = hit ? 'ew-resize' : 'default';
-                    drawEditor();
+            // Glissement d'une poignée bleue de rayon de coin (Rectangle à coins arrondis)
+            if (cornerDragState) {
+                const { contourIdx, cornerKey, origMeta } = cornerDragState;
+                const { minX, minY, maxX, maxY, radii } = origMeta;
+                const maxR = Math.min((maxX - minX) / 2, (maxY - minY) / 2);
+                const offset = 24;
+                const invSqrt2 = 0.70710678;
+
+                let proj = 0;
+                if (cornerKey === 'tl') {
+                    proj = ((rawPos.x - minX - offset) * invSqrt2 + (maxY - rawPos.y - offset) * invSqrt2) / 2;
+                } else if (cornerKey === 'tr') {
+                    proj = ((maxX - rawPos.x - offset) * invSqrt2 + (maxY - rawPos.y - offset) * invSqrt2) / 2;
+                } else if (cornerKey === 'br') {
+                    proj = ((maxX - rawPos.x - offset) * invSqrt2 + (rawPos.y - minY - offset) * invSqrt2) / 2;
+                } else if (cornerKey === 'bl') {
+                    proj = ((rawPos.x - minX - offset) * invSqrt2 + (rawPos.y - minY - offset) * invSqrt2) / 2;
                 }
+
+                const newR = Math.max(0, Math.min(Math.round(maxR), Math.round(proj)));
+                const nextRadii = e.shiftKey
+                    ? { tl: newR, tr: newR, br: newR, bl: newR }
+                    : { ...radii, [cornerKey]: newR };
+
+                const prevGroupId = glyph.contours[contourIdx]?.groupId;
+                glyph.contours[contourIdx] = buildRoundedRectContour(minX, minY, maxX, maxY, nextRadii);
+                if (prevGroupId) glyph.contours[contourIdx].groupId = prevGroupId;
+                syncRoundRectPanelUI();
+                updateLiveHUD(clientX, clientY, [
+                    `Rayon (${cornerKey.toUpperCase()}) : <span class="text-sky-400">${newR} u</span>`,
+                    e.shiftKey ? `<span class="text-emerald-400">4 coins liés</span>` : `Maj : lier les 4 coins`
+                ]);
+                drawEditor();
+                return;
             }
 
-            // --- GLISSEMENT D'UNE LIGNE DE CHASSE (GAUCHE = APPROCHE / DROITE = CHASSE) ---
-            if (activeTool === 'select' && isDrawing && chasseDragState) {
-                const rawPos = screenToFont(screenPos.x, screenPos.y, false);
-                let dx = rawPos.x - chasseDragState.startFontX;
-                if (document.getElementById('snapGridCheck').checked) {
-                    dx = Math.round(dx / 10) * 10;
-                }
-
+            // Déplacement d'une ligne verticale de chasse avec la Flèche noire
+            if (chasseDragState) {
+                const dx = pos.x - chasseDragState.startFontX;
                 if (chasseDragState.side === 'right') {
-                    const newAdv = Math.max(100, Math.min(2000, chasseDragState.origAdvanceWidth + dx));
+                    const newAdv = Math.max(100, Math.min(2000, chasseDragState.origAdvance + dx));
                     glyph.advanceWidth = newAdv;
                     glyph.customAdvanceWidth = true;
                     document.getElementById('advanceWidthInput').value = newAdv;
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [`Chasse : ${newAdv} u`]);
+                    updateLiveHUD(clientX, clientY, [`Chasse droite : <span class="text-emerald-400">${newAdv} u</span>`]);
                 } else if (chasseDragState.side === 'left') {
-                    const shift = -dx;
-                    const newAdv = Math.max(100, Math.min(2000, chasseDragState.origAdvanceWidth + shift));
+                    const newAdv = Math.max(100, Math.min(2000, chasseDragState.origAdvance - dx));
                     glyph.advanceWidth = newAdv;
                     glyph.customAdvanceWidth = true;
                     document.getElementById('advanceWidthInput').value = newAdv;
                     glyph.contours = chasseDragState.origContours.map(contour =>
                         contour.map(pt => {
-                            const copy = { ...pt, x: pt.x + shift };
-                            if (copy.inX !== undefined) copy.inX += shift;
-                            if (copy.outX !== undefined) copy.outX += shift;
+                            const copy = { ...pt, x: pt.x - dx };
+                            if (copy.inX !== undefined) copy.inX -= dx;
+                            if (copy.outX !== undefined) copy.outX -= dx;
                             return copy;
                         })
                     );
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [`Approche G : ${dx >= 0 ? '+' : ''}${dx} u`, `Chasse : ${newAdv} u`]);
-                }
-                drawEditor();
-                return;
-            }
-
-            // --- GLISSEMENT D'UN COIN POUR MODULER SON ARRONDI ---
-            if (isDrawing && cornerDragState) {
-                const { contourIdx, cornerKey, meta } = cornerDragState;
-                const { minX, minY, maxX, maxY } = meta;
-                const maxR = Math.min((maxX - minX) / 2, (maxY - minY) / 2);
-                const cornerX = (cornerKey === 'tl' || cornerKey === 'bl') ? minX : maxX;
-                const cornerY = (cornerKey === 'tl' || cornerKey === 'tr') ? maxY : minY;
-                const distFromCorner = Math.hypot(pos.x - cornerX, pos.y - cornerY);
-                let newR = Math.max(0, Math.min(maxR, Math.round(Math.max(0, distFromCorner - 24))));
-                if (document.getElementById('snapGridCheck').checked) {
-                    newR = Math.max(0, Math.min(maxR, Math.round(newR / 5) * 5));
-                }
-
-                const nextRadii = e.shiftKey
-                    ? { tl: newR, tr: newR, br: newR, bl: newR }
-                    : { ...meta.radii, [cornerKey]: newR };
-
-                glyph.contours[contourIdx] = buildRoundedRectContour(minX, minY, maxX, maxY, nextRadii);
-                syncRoundRectPanelUI();
-                updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                    e.shiftKey ? `4 coins : ${Math.round(newR)} u` : `Rayon ${cornerKey.toUpperCase()} : ${Math.round(newR)} u`
-                ]);
-                drawEditor();
-                return;
-            }
-
-            // --- CONVERSION D'ANCRAGE PAR GLISSEMENT ---
-            if (activeTool === 'convert' && isDrawing && selectedNode && selectedNode.handleType === 'convert-drag') {
-                const pt = glyph.contours[selectedNode.contourIdx][selectedNode.pointIdx];
-                const dx = pos.x - pt.x;
-                const dy = pos.y - pt.y;
-                if (Math.hypot(dx, dy) > 8) {
-                    selectedNode.dragged = true;
-                    pt.outX = pos.x;
-                    pt.outY = pos.y;
-                    pt.inX = pt.x - dx;
-                    pt.inY = pt.y - dy;
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [`Vecteur : ${Math.round(Math.hypot(dx, dy))} u`]);
-                    drawEditor();
-                }
-                return;
-            }
-
-            // --- PLUME EN COURS DE GLISSEMENT (CRÉATION DE POIGNÉES DE BÉZIER) ---
-            if (activeTool === 'pen' && isDrawing && activeContour.length > 0) {
-                const last = activeContour[activeContour.length - 1];
-                let dx = pos.x - last.x;
-                let dy = pos.y - last.y;
-                if (e.shiftKey) {
-                    const angle = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4);
-                    const dist = Math.hypot(dx, dy);
-                    dx = Math.round(Math.cos(angle) * dist);
-                    dy = Math.round(Math.sin(angle) * dist);
-                }
-                if (Math.hypot(dx, dy) > 8) {
-                    last.outX = last.x + dx;
-                    last.outY = last.y + dy;
-                    if (!e.altKey) {
-                        last.inX = last.x - dx;
-                        last.inY = last.y - dy;
-                    }
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                        `Poignée : ${Math.round(Math.hypot(dx, dy))} u`,
-                        `Angle : ${Math.round(Math.atan2(dy, dx) * 180 / Math.PI)}°`
+                    updateLiveHUD(clientX, clientY, [
+                        `Approche gauche : <span class="text-sky-400">${-dx > 0 ? '+' : ''}${-dx} u</span>`,
+                        `Chasse totale : <span class="text-emerald-400">${newAdv} u</span>`
                     ]);
                 }
                 drawEditor();
                 return;
             }
 
-            // --- PINCEAU LIBRE ---
+            // Survol des lignes verticales de chasse avec la Flèche noire
+            if (activeTool === 'select' && !dragMoveState && !selectionMarquee) {
+                const hitSide = detectChasseLineHit(sx);
+                if (hitSide !== hoveredChasseSide) {
+                    hoveredChasseSide = hitSide;
+                    canvas.style.cursor = hitSide ? 'ew-resize' : 'default';
+                    drawEditor();
+                }
+            }
+
+            // Déplacement de formes sélectionnées (Flèche noire)
+            if (activeTool === 'select' && dragMoveState) {
+                const dx = pos.x - dragMoveState.startX;
+                const dy = pos.y - dragMoveState.startY;
+                dragMoveState.origContours.forEach(item => {
+                    const movedPts = item.points.map(pt => {
+                        const copy = { ...pt, x: pt.x + dx, y: pt.y + dy };
+                        if (copy.inX !== undefined) { copy.inX += dx; copy.inY += dy; }
+                        if (copy.outX !== undefined) { copy.outX += dx; copy.outY += dy; }
+                        return copy;
+                    });
+                    if (item.points.groupId) movedPts.groupId = item.points.groupId;
+                    if (item.roundRectMeta) {
+                        movedPts.roundRectMeta = {
+                            minX: item.roundRectMeta.minX + dx,
+                            maxX: item.roundRectMeta.maxX + dx,
+                            minY: item.roundRectMeta.minY + dy,
+                            maxY: item.roundRectMeta.maxY + dy,
+                            radii: { ...item.roundRectMeta.radii }
+                        };
+                    }
+                    glyph.contours[item.idx] = movedPts;
+                });
+                updateLiveHUD(clientX, clientY, [`ΔX : ${dx} u`, `ΔY : ${dy} u`]);
+                drawEditor();
+                return;
+            }
+
+            // Rectangle de sélection en cours (Flèche noire ou Flèche blanche)
+            if (selectionMarquee) {
+                selectionMarquee.endX = rawPos.x;
+                selectionMarquee.endY = rawPos.y;
+                drawEditor();
+                return;
+            }
+
+            // Édition des nœuds & vecteurs (Flèche blanche)
+            if (activeTool === 'edit' && isDrawing && selectedNode) {
+                const contour = glyph.contours[selectedNode.contourIdx];
+                const pt = contour[selectedNode.pointIdx];
+
+                if (selectedNode.type === 'pull-handles') {
+                    const target = e.shiftKey ? constrainAngle45(pt, pos) : pos;
+                    pt.outX = target.x;
+                    pt.outY = target.y;
+                    pt.inX = pt.x - (target.x - pt.x);
+                    pt.inY = pt.y - (target.y - pt.y);
+                    updateLiveHUD(clientX, clientY, [`Sortie vecteurs : ${pt.outX}, ${pt.outY}`]);
+                } else if (selectedNode.type === 'anchor' && dragMoveState) {
+                    const rawDelta = { x: pos.x - dragMoveState.startX, y: pos.y - dragMoveState.startY };
+                    const constrained = e.shiftKey
+                        ? constrainAngle45({ x: 0, y: 0 }, rawDelta)
+                        : rawDelta;
+                    const dx = constrained.x;
+                    const dy = constrained.y;
+
+                    dragMoveState.origNodes.forEach(item => {
+                        const targetPt = glyph.contours[item.contourIdx][item.pointIdx];
+                        targetPt.x = item.pt.x + dx;
+                        targetPt.y = item.pt.y + dy;
+                        if (item.pt.inX !== undefined) { targetPt.inX = item.pt.inX + dx; targetPt.inY = item.pt.inY + dy; }
+                        if (item.pt.outX !== undefined) { targetPt.outX = item.pt.outX + dx; targetPt.outY = item.pt.outY + dy; }
+                    });
+                    updateLiveHUD(clientX, clientY, [`X : ${pt.x} u`, `Y : ${pt.y} u`]);
+                } else if (selectedNode.type === 'in') {
+                    const target = e.shiftKey ? constrainAngle45(pt, pos) : pos;
+                    pt.inX = target.x;
+                    pt.inY = target.y;
+                    if (!e.altKey && pt.outX !== undefined) {
+                        pt.outX = pt.x - (target.x - pt.x);
+                        pt.outY = pt.y - (target.y - pt.y);
+                    }
+                    updateLiveHUD(clientX, clientY, [`Vecteur entrant : ${pt.inX}, ${pt.inY}`]);
+                } else if (selectedNode.type === 'out') {
+                    const target = e.shiftKey ? constrainAngle45(pt, pos) : pos;
+                    pt.outX = target.x;
+                    pt.outY = target.y;
+                    if (!e.altKey && pt.inX !== undefined) {
+                        pt.inX = pt.x - (target.x - pt.x);
+                        pt.inY = pt.y - (target.y - pt.y);
+                    }
+                    updateLiveHUD(clientX, clientY, [`Vecteur sortant : ${pt.outX}, ${pt.outY}`]);
+                }
+                drawEditor();
+                return;
+            }
+
+            // Conversion d'ancrage en glissant
+            if (activeTool === 'convert' && isDrawing && selectedNode) {
+                const pt = glyph.contours[selectedNode.contourIdx][selectedNode.pointIdx];
+                if (Math.hypot(pos.x - pt.x, pos.y - pt.y) > 8) {
+                    selectedNode.moved = true;
+                    const target = e.shiftKey ? constrainAngle45(pt, pos) : pos;
+                    pt.outX = target.x;
+                    pt.outY = target.y;
+                    pt.inX = pt.x - (target.x - pt.x);
+                    pt.inY = pt.y - (target.y - pt.y);
+                    drawEditor();
+                }
+                return;
+            }
+
+            // Plume : glissement pour créer les poignées de Bézier
+            if (activeTool === 'pen' && isDrawing && activeContour.length > 0) {
+                const anchor = activeContour[activeContour.length - 1];
+                const target = e.shiftKey ? constrainAngle45(anchor, pos) : pos;
+                if (Math.hypot(target.x - anchor.x, target.y - anchor.y) > 10) {
+                    anchor.outX = target.x;
+                    anchor.outY = target.y;
+                    if (!e.altKey) {
+                        anchor.inX = anchor.x - (target.x - anchor.x);
+                        anchor.inY = anchor.y - (target.y - anchor.y);
+                    }
+                }
+                updateLiveHUD(clientX, clientY, [`X : ${anchor.x} u`, `Y : ${anchor.y} u`]);
+                drawEditor();
+                return;
+            }
+
+            // Pinceau libre
             if (activeTool === 'freehand' && isDrawing) {
                 const last = activeContour[activeContour.length - 1];
-                if (Math.hypot(pos.x - last.x, pos.y - last.y) > 10) {
+                if (Math.hypot(pos.x - last.x, pos.y - last.y) >= 12) {
                     activeContour.push({ x: pos.x, y: pos.y });
                     drawEditor();
                 }
                 return;
             }
 
-            // --- APERÇU DE FORME GÉOMÉTRIQUE ---
+            // Formes géométriques (Maj verrouille carré / cercle parfait)
             if ((activeTool === 'rect' || activeTool === 'round-rect' || activeTool === 'circle') && isDrawing && dragStart) {
+                let endPt = { ...pos };
                 if (e.shiftKey) {
-                    const size = Math.max(Math.abs(pos.x - dragStart.x), Math.abs(pos.y - dragStart.y));
-                    currentMousePos = {
-                        x: dragStart.x + Math.sign(pos.x - dragStart.x || 1) * size,
-                        y: dragStart.y + Math.sign(pos.y - dragStart.y || 1) * size
+                    const dx = pos.x - dragStart.x;
+                    const dy = pos.y - dragStart.y;
+                    const side = Math.max(Math.abs(dx), Math.abs(dy));
+                    endPt = {
+                        x: dragStart.x + (dx >= 0 ? side : -side),
+                        y: dragStart.y + (dy >= 0 ? side : -side)
                     };
                 }
-                const wRect = Math.abs(currentMousePos.x - dragStart.x);
-                const hRect = Math.abs(currentMousePos.y - dragStart.y);
-                updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                    `L : ${Math.round(wRect)} u`,
-                    `H : ${Math.round(hRect)} u`
-                ]);
+                currentMousePos = endPt;
+                const w = Math.abs(endPt.x - dragStart.x);
+                const h = Math.abs(endPt.y - dragStart.y);
+                updateLiveHUD(clientX, clientY, [`Largeur : ${w} u`, `Hauteur : ${h} u`]);
                 drawEditor();
                 return;
             }
 
-            // --- DÉPLACEMENT DE FORMES OU SÉLECTION MULTIPLE (FLÈCHE NOIRE) ---
-            if (activeTool === 'select' && isDrawing) {
-                if (dragMoveState) {
-                    let dx = pos.x - dragMoveState.startX;
-                    let dy = pos.y - dragMoveState.startY;
-                    if (e.shiftKey) {
-                        if (Math.abs(dx) >= Math.abs(dy)) dy = 0;
-                        else dx = 0;
-                    }
-                    dragMoveState.origContours.forEach(({ idx, points, roundRectMeta, groupId }) => {
-                        const moved = points.map(pt => {
-                            const copy = { ...pt, x: pt.x + dx, y: pt.y + dy };
-                            if (copy.inX !== undefined) copy.inX += dx;
-                            if (copy.inY !== undefined) copy.inY += dy;
-                            if (copy.outX !== undefined) copy.outX += dx;
-                            if (copy.outY !== undefined) copy.outY += dy;
-                            return copy;
-                        });
-                        if (roundRectMeta) {
-                            moved.roundRectMeta = {
-                                minX: roundRectMeta.minX + dx,
-                                maxX: roundRectMeta.maxX + dx,
-                                minY: roundRectMeta.minY + dy,
-                                maxY: roundRectMeta.maxY + dy,
-                                radii: { ...roundRectMeta.radii }
-                            };
-                        }
-                        if (groupId) moved.groupId = groupId;
-                        glyph.contours[idx] = moved;
-                    });
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                        `ΔX : ${dx >= 0 ? '+' : ''}${Math.round(dx)} u`,
-                        `ΔY : ${dy >= 0 ? '+' : ''}${Math.round(dy)} u`
-                    ]);
-                    drawEditor();
-                    return;
-                }
-                if (selectionMarquee) {
-                    selectionMarquee.endX = pos.x;
-                    selectionMarquee.endY = pos.y;
-                    drawEditor();
-                    return;
-                }
-            }
+            // Transformation & Inclinaison
+            if ((activeTool === 'transform' || activeTool === 'skew') && transformState) {
+                const targetIndices = selectedContourIdx !== null ? [selectedContourIdx] : glyph.contours.map((_, i) => i);
 
-            // --- ÉDITION DE NŒUDS & POIGNÉES DE VECTEURS (FLÈCHE BLANCHE) ---
-            if (activeTool === 'edit' && isDrawing) {
-                if (selectionMarquee) {
-                    selectionMarquee.endX = pos.x;
-                    selectionMarquee.endY = pos.y;
-                    drawEditor();
-                    return;
-                }
-                if (selectedNode && selectedNode.handleType === 'pull-handles') {
-                    const pt = glyph.contours[selectedNode.contourIdx][selectedNode.pointIdx];
-                    let dx = pos.x - pt.x;
-                    let dy = pos.y - pt.y;
-                    if (e.shiftKey) {
-                        const angle = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4);
-                        const dist = Math.hypot(dx, dy);
-                        dx = Math.round(Math.cos(angle) * dist);
-                        dy = Math.round(Math.sin(angle) * dist);
-                    }
-                    pt.outX = pt.x + dx;
-                    pt.outY = pt.y + dy;
-                    pt.inX = pt.x - dx;
-                    pt.inY = pt.y - dy;
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                        `Vecteur : ${Math.round(Math.hypot(dx, dy))} u`,
-                        `Angle : ${Math.round(Math.atan2(dy, dx) * 180 / Math.PI)}°`
-                    ]);
-                    drawEditor();
-                    return;
-                }
-                if (selectedNode && selectedNode.handleType === 'point' && dragMoveState) {
-                    let dx = pos.x - dragMoveState.startX;
-                    let dy = pos.y - dragMoveState.startY;
-                    if (e.shiftKey) {
-                        if (Math.abs(dx) >= Math.abs(dy)) dy = 0;
-                        else dx = 0;
-                    }
-                    dragMoveState.origNodes.forEach(({ contourIdx, pointIdx, origPt }) => {
-                        const pt = glyph.contours[contourIdx][pointIdx];
-                        pt.x = origPt.x + dx;
-                        pt.y = origPt.y + dy;
-                        if (origPt.inX !== undefined) { pt.inX = origPt.inX + dx; pt.inY = origPt.inY + dy; }
-                        if (origPt.outX !== undefined) { pt.outX = origPt.outX + dx; pt.outY = origPt.outY + dy; }
-                    });
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                        `X : ${pos.x} u`,
-                        `Y : ${pos.y} u`
-                    ]);
-                    drawEditor();
-                    return;
-                }
-                if (selectedNode && (selectedNode.handleType === 'in' || selectedNode.handleType === 'out')) {
-                    const pt = glyph.contours[selectedNode.contourIdx][selectedNode.pointIdx];
-                    let hx = pos.x;
-                    let hy = pos.y;
-                    if (e.shiftKey) {
-                        const dx = hx - pt.x;
-                        const dy = hy - pt.y;
-                        const angle = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4);
-                        const dist = Math.hypot(dx, dy);
-                        hx = Math.round(pt.x + Math.cos(angle) * dist);
-                        hy = Math.round(pt.y + Math.sin(angle) * dist);
-                    }
-                    if (selectedNode.handleType === 'in') {
-                        pt.inX = hx;
-                        pt.inY = hy;
-                        if (!e.altKey && pt.outX !== undefined) {
-                            pt.outX = 2 * pt.x - hx;
-                            pt.outY = 2 * pt.y - hy;
-                        }
-                    } else if (selectedNode.handleType === 'out') {
-                        pt.outX = hx;
-                        pt.outY = hy;
-                        if (!e.altKey && pt.inX !== undefined) {
-                            pt.inX = 2 * pt.x - hx;
-                            pt.inY = 2 * pt.y - hy;
-                        }
-                    }
-                    const hDist = Math.round(Math.hypot(hx - pt.x, hy - pt.y));
-                    const hDeg = Math.round(Math.atan2(hy - pt.y, hx - pt.x) * 180 / Math.PI);
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                        `Vecteur : ${hDist} u`,
-                        `Angle : ${hDeg}°`
-                    ]);
-                    drawEditor();
-                    return;
-                }
-            }
-
-            // --- TRANSFORMATION & INCLINAISON (DÉPLACEMENT, ÉCHELLE, ROTATION, SKEW) ---
-            if ((activeTool === 'transform' || activeTool === 'skew') && isDrawing && transformState) {
-                const { mode, origBBox, origContours } = transformState;
-                const shouldTransformContour = (cIdx) => selectedContourIdx === null || cIdx === selectedContourIdx;
-
-                if (mode === 'move') {
-                    let dx = pos.x - transformState.startX;
-                    let dy = pos.y - transformState.startY;
-                    if (e.shiftKey) {
-                        if (Math.abs(dx) >= Math.abs(dy)) dy = 0;
-                        else dx = 0;
-                    }
-                    glyph.contours = origContours.map((contour, cIdx) => {
-                        if (!shouldTransformContour(cIdx)) return contour;
+                if (transformState.mode === 'move') {
+                    const moving = transformState.movingIndices || targetIndices;
+                    const dx = pos.x - transformState.startX;
+                    const dy = pos.y - transformState.startY;
+                    glyph.contours = transformState.origContours.map((contour, idx) => {
+                        if (!moving.includes(idx)) return contour;
                         return contour.map(pt => {
                             const copy = { ...pt, x: pt.x + dx, y: pt.y + dy };
-                            if (copy.inX !== undefined) copy.inX += dx;
-                            if (copy.inY !== undefined) copy.inY += dy;
-                            if (copy.outX !== undefined) copy.outX += dx;
-                            if (copy.outY !== undefined) copy.outY += dy;
+                            if (copy.inX !== undefined) { copy.inX += dx; copy.inY += dy; }
+                            if (copy.outX !== undefined) { copy.outX += dx; copy.outY += dy; }
                             return copy;
                         });
                     });
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                        `ΔX : ${dx >= 0 ? '+' : ''}${Math.round(dx)} u`,
-                        `ΔY : ${dy >= 0 ? '+' : ''}${Math.round(dy)} u`
-                    ]);
-                } else if (mode === 'rotate') {
-                    const currAngle = Math.atan2(pos.y - origBBox.cy, pos.x - origBBox.cx);
-                    let delta = currAngle - transformState.startAngle;
+                    updateLiveHUD(clientX, clientY, [`ΔX : ${dx} u`, `ΔY : ${dy} u`]);
+                } else if (transformState.mode === 'rotate') {
+                    const { cx, cy, startAngle } = transformState;
+                    let deltaAngle = Math.atan2(rawPos.y - cy, rawPos.x - cx) - startAngle;
                     if (e.shiftKey) {
-                        const stepRad = (15 * Math.PI) / 180;
-                        delta = Math.round(delta / stepRad) * stepRad;
+                        const deg15 = (15 * Math.PI) / 180;
+                        deltaAngle = Math.round(deltaAngle / deg15) * deg15;
                     }
-                    const cos = Math.cos(delta);
-                    const sin = Math.sin(delta);
-                    const rotatePt = (x, y) => ({
-                        x: Math.round(origBBox.cx + (x - origBBox.cx) * cos - (y - origBBox.cy) * sin),
-                        y: Math.round(origBBox.cy + (x - origBBox.cx) * sin + (y - origBBox.cy) * cos)
+                    const cosA = Math.cos(deltaAngle);
+                    const sinA = Math.sin(deltaAngle);
+                    const rotPt = (x, y) => ({
+                        x: Math.round(cx + (x - cx) * cosA - (y - cy) * sinA),
+                        y: Math.round(cy + (x - cx) * sinA + (y - cy) * cosA)
                     });
 
-                    glyph.contours = origContours.map((contour, cIdx) => {
-                        if (!shouldTransformContour(cIdx)) return contour;
+                    glyph.contours = transformState.origContours.map((contour, idx) => {
+                        if (!targetIndices.includes(idx)) return contour;
                         return contour.map(pt => {
-                            const m = rotatePt(pt.x, pt.y);
-                            const copy = { x: m.x, y: m.y };
-                            if (pt.inX !== undefined) { const hi = rotatePt(pt.inX, pt.inY); copy.inX = hi.x; copy.inY = hi.y; }
-                            if (pt.outX !== undefined) { const ho = rotatePt(pt.outX, pt.outY); copy.outX = ho.x; copy.outY = ho.y; }
+                            const p = rotPt(pt.x, pt.y);
+                            const copy = { x: p.x, y: p.y };
+                            if (pt.inX !== undefined) { const pIn = rotPt(pt.inX, pt.inY); copy.inX = pIn.x; copy.inY = pIn.y; }
+                            if (pt.outX !== undefined) { const pOut = rotPt(pt.outX, pt.outY); copy.outX = pOut.x; copy.outY = pOut.y; }
                             return copy;
                         });
                     });
-                    const deg = Math.round((-delta * 180) / Math.PI);
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [`Rotation : ${deg}°`]);
-                } else if (mode.startsWith('scale-')) {
-                    const origW = Math.max(10, origBBox.maxX - origBBox.minX);
-                    const origH = Math.max(10, origBBox.maxY - origBBox.minY);
-                    let newMinX = origBBox.minX, newMaxX = origBBox.maxX;
-                    let newMinY = origBBox.minY, newMaxY = origBBox.maxY;
+                    updateLiveHUD(clientX, clientY, [`Rotation : ${Math.round((deltaAngle * 180) / Math.PI)}°`]);
+                } else if (transformState.mode === 'scale') {
+                    const { origBox, handle } = transformState;
+                    const origW = Math.max(10, origBox.maxX - origBox.minX);
+                    const origH = Math.max(10, origBox.maxY - origBox.minY);
+                    const anchorX = handle.includes('l') ? origBox.maxX : origBox.minX;
+                    const anchorY = handle.includes('t') ? origBox.minY : origBox.maxY;
 
-                    if (mode.includes('l')) newMinX = Math.min(origBBox.maxX - 10, pos.x);
-                    if (mode.includes('r')) newMaxX = Math.max(origBBox.minX + 10, pos.x);
-                    if (mode.includes('t')) newMaxY = Math.max(origBBox.minY + 10, pos.y);
-                    if (mode.includes('b')) newMinY = Math.min(origBBox.maxY - 10, pos.y);
-
-                    let scaleX = (newMaxX - newMinX) / origW;
-                    let scaleY = (newMaxY - newMinY) / origH;
-
+                    let scaleX = (pos.x - anchorX) / (handle.includes('l') ? -origW : origW);
+                    let scaleY = (pos.y - anchorY) / (handle.includes('t') ? origH : -origH);
                     if (e.shiftKey) {
-                        const uniform = Math.max(scaleX, scaleY);
-                        scaleX = uniform;
-                        scaleY = uniform;
-                        if (mode.includes('l')) newMinX = origBBox.maxX - origW * uniform;
-                        else newMaxX = origBBox.minX + origW * uniform;
-                        if (mode.includes('b')) newMinY = origBBox.maxY - origH * uniform;
-                        else newMaxY = origBBox.minY + origH * uniform;
+                        const uni = Math.max(Math.abs(scaleX), Math.abs(scaleY));
+                        scaleX = (scaleX >= 0 ? 1 : -1) * uni;
+                        scaleY = (scaleY >= 0 ? 1 : -1) * uni;
                     }
-
-                    const anchorX = mode.includes('l') ? origBBox.maxX : origBBox.minX;
-                    const anchorY = mode.includes('b') ? origBBox.maxY : origBBox.minY;
 
                     const scalePt = (x, y) => ({
                         x: Math.round(anchorX + (x - anchorX) * scaleX),
                         y: Math.round(anchorY + (y - anchorY) * scaleY)
                     });
 
-                    glyph.contours = origContours.map((contour, cIdx) => {
-                        if (!shouldTransformContour(cIdx)) return contour;
+                    glyph.contours = transformState.origContours.map((contour, idx) => {
+                        if (!targetIndices.includes(idx)) return contour;
                         return contour.map(pt => {
-                            const m = scalePt(pt.x, pt.y);
-                            const copy = { x: m.x, y: m.y };
-                            if (pt.inX !== undefined) { const hi = scalePt(pt.inX, pt.inY); copy.inX = hi.x; copy.inY = hi.y; }
-                            if (pt.outX !== undefined) { const ho = scalePt(pt.outX, pt.outY); copy.outX = ho.x; copy.outY = ho.y; }
+                            const p = scalePt(pt.x, pt.y);
+                            const copy = { x: p.x, y: p.y };
+                            if (pt.inX !== undefined) { const pIn = scalePt(pt.inX, pt.inY); copy.inX = pIn.x; copy.inY = pIn.y; }
+                            if (pt.outX !== undefined) { const pOut = scalePt(pt.outX, pt.outY); copy.outX = pOut.x; copy.outY = pOut.y; }
                             return copy;
                         });
                     });
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                        `L : ${Math.round(origW * scaleX)} u (${Math.round(scaleX * 100)}%)`,
-                        `H : ${Math.round(origH * scaleY)} u (${Math.round(scaleY * 100)}%)`
-                    ]);
-                } else if (mode.startsWith('skew-')) {
-                    const origW = Math.max(10, origBBox.maxX - origBBox.minX);
-                    const origH = Math.max(10, origBBox.maxY - origBBox.minY);
-                    const dx = pos.x - transformState.startX;
-                    const dy = pos.y - transformState.startY;
-                    let tanX = 0;
-                    let tanY = 0;
+                    updateLiveHUD(clientX, clientY, [`L : ${Math.round(Math.abs(origW * scaleX))} u`, `H : ${Math.round(Math.abs(origH * scaleY))} u`]);
+                } else if (transformState.mode === 'skew') {
+                    const { origBox, handle, startX, startY } = transformState;
+                    const origW = Math.max(10, origBox.maxX - origBox.minX);
+                    const origH = Math.max(10, origBox.maxY - origBox.minY);
 
-                    if (mode === 'skew-top') {
-                        tanX = dx / origH;
-                    } else if (mode === 'skew-bottom') {
-                        tanX = -dx / origH;
-                    } else if (mode === 'skew-right') {
-                        tanY = dy / origW;
-                    } else if (mode === 'skew-left') {
-                        tanY = -dy / origW;
+                    if (handle === 'top' || handle === 'bottom') {
+                        const anchorY = handle === 'top' ? origBox.minY : origBox.maxY;
+                        const sign = handle === 'top' ? 1 : -1;
+                        let shearX = ((rawPos.x - startX) * sign) / origH;
+                        if (e.shiftKey) {
+                            const deg5 = (5 * Math.PI) / 180;
+                            const snappedDeg = Math.round(Math.atan(shearX) / deg5) * deg5;
+                            shearX = Math.tan(snappedDeg);
+                        }
+                        const skewPtX = (x, y) => ({
+                            x: Math.round(x + (y - anchorY) * shearX),
+                            y
+                        });
+                        glyph.contours = transformState.origContours.map((contour, idx) => {
+                            if (!targetIndices.includes(idx)) return contour;
+                            return contour.map(pt => {
+                                const p = skewPtX(pt.x, pt.y);
+                                const copy = { x: p.x, y: p.y };
+                                if (pt.inX !== undefined) { const pIn = skewPtX(pt.inX, pt.inY); copy.inX = pIn.x; copy.inY = pIn.y; }
+                                if (pt.outX !== undefined) { const pOut = skewPtX(pt.outX, pt.outY); copy.outX = pOut.x; copy.outY = pOut.y; }
+                                return copy;
+                            });
+                        });
+                        const deg = Math.round((Math.atan(shearX) * 180) / Math.PI);
+                        updateLiveHUD(clientX, clientY, [`Inclinaison H : ${deg}°`]);
+                    } else {
+                        const anchorX = handle === 'right' ? origBox.minX : origBox.maxX;
+                        const sign = handle === 'right' ? 1 : -1;
+                        let shearY = ((rawPos.y - startY) * sign) / origW;
+                        if (e.shiftKey) {
+                            const deg5 = (5 * Math.PI) / 180;
+                            const snappedDeg = Math.round(Math.atan(shearY) / deg5) * deg5;
+                            shearY = Math.tan(snappedDeg);
+                        }
+                        const skewPtY = (x, y) => ({
+                            x,
+                            y: Math.round(y + (x - anchorX) * shearY)
+                        });
+                        glyph.contours = transformState.origContours.map((contour, idx) => {
+                            if (!targetIndices.includes(idx)) return contour;
+                            return contour.map(pt => {
+                                const p = skewPtY(pt.x, pt.y);
+                                const copy = { x: p.x, y: p.y };
+                                if (pt.inX !== undefined) { const pIn = skewPtY(pt.inX, pt.inY); copy.inX = pIn.x; copy.inY = pIn.y; }
+                                if (pt.outX !== undefined) { const pOut = skewPtY(pt.outX, pt.outY); copy.outX = pOut.x; copy.outY = pOut.y; }
+                                return copy;
+                            });
+                        });
+                        const deg = Math.round((Math.atan(shearY) * 180) / Math.PI);
+                        updateLiveHUD(clientX, clientY, [`Inclinaison V : ${deg}°`]);
                     }
-
-                    const skewPt = (x, y) => ({
-                        x: Math.round(x + (y - origBBox.cy) * tanX),
-                        y: Math.round(y + (x - origBBox.cx) * tanY)
-                    });
-
-                    glyph.contours = origContours.map((contour, cIdx) => {
-                        if (!shouldTransformContour(cIdx)) return contour;
-                        return contour.map(pt => {
-                            const m = skewPt(pt.x, pt.y);
-                            const copy = { x: m.x, y: m.y };
-                            if (pt.inX !== undefined) { const hi = skewPt(pt.inX, pt.inY); copy.inX = hi.x; copy.inY = hi.y; }
-                            if (pt.outX !== undefined) { const ho = skewPt(pt.outX, pt.outY); copy.outX = ho.x; copy.outY = ho.y; }
-                            return copy;
-                        });
-                    });
-
-                    const skewDeg = mode === 'skew-top' || mode === 'skew-bottom'
-                        ? Math.round((Math.atan(tanX) * 180) / Math.PI)
-                        : Math.round((Math.atan(tanY) * 180) / Math.PI);
-                    updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [`Inclinaison : ${skewDeg}°`]);
                 }
                 drawEditor();
-                return;
-            }
-
-            if (activeTool === 'pen' && activeContour.length > 0) {
+            } else if (activeTool === 'pen' && activeContour.length > 0) {
+                drawEditor();
+            } else if (activeTool === 'pen-add' || activeTool === 'pen-remove') {
                 drawEditor();
             }
-            if (activeTool === 'pen-add' || activeTool === 'pen-remove') {
-                drawEditor();
-            }
-            updateLiveMetricHUD(screenPos.clientX, screenPos.clientY, [
-                `X : ${pos.x} u`,
-                `Y : ${pos.y} u`
-            ]);
-        });
+        }
 
-        canvas.addEventListener('pointerup', (e) => {
+        function handleCanvasUp(e) {
+            hideLiveHUD();
+            const glyph = glyphsData[currentChar];
+
+            // Fin du déplacement panoramique (Main / Espace)
             if (panDragState) {
                 panDragState = null;
                 canvas.style.cursor = (isSpacePanning || activeTool === 'hand') ? 'grab' : 'default';
-                hideLiveMetricHUD();
                 return;
             }
 
-            if (activeTool === 'zoom') {
-                const screenPos = getEventScreenPos(e);
-                const isZoomOut = e.altKey;
-                if (selectionMarquee) {
-                    const p1 = fontToScreen(selectionMarquee.startX, selectionMarquee.startY);
-                    const p2 = fontToScreen(selectionMarquee.endX, selectionMarquee.endY);
-                    const boxW = Math.abs(p2.x - p1.x);
-                    const boxH = Math.abs(p2.y - p1.y);
-                    selectionMarquee = null;
+            // Fin de l'action de l'outil Loupe
+            if (activeTool === 'zoom' && isDrawing && selectionMarquee) {
+                const w = Math.abs(selectionMarquee.endX - selectionMarquee.startX);
+                const h = Math.abs(selectionMarquee.endY - selectionMarquee.startY);
+                const startSx = dragStart?.sx ?? (canvas.clientWidth / 2);
+                const startSy = dragStart?.sy ?? (canvas.clientHeight / 2);
+                const isAlt = Boolean(dragStart?.altKey || e?.altKey);
 
-                    if (!isZoomOut && boxW > 18 && boxH > 18) {
-                        const container = document.getElementById('canvasContainer');
-                        const centerX = (p1.x + p2.x) / 2;
-                        const centerY = (p1.y + p2.y) / 2;
-                        const targetFactor = Math.min(container.clientWidth / boxW, container.clientHeight / boxH);
-                        zoomAtScreenPoint(centerX, centerY, targetFactor);
-                    } else {
-                        zoomAtScreenPoint(screenPos.x, screenPos.y, isZoomOut ? (1 / 1.3) : 1.3);
-                    }
+                isDrawing = false;
+                selectionMarquee = null;
+                dragStart = null;
+
+                if (w < 15 && h < 15) {
+                    zoomAtScreenPoint(startSx, startSy, isAlt ? (1 / 1.35) : 1.35);
+                } else {
+                    const container = document.getElementById('canvasContainer');
+                    const rectW = Math.max(40, w);
+                    const rectH = Math.max(40, h);
+                    const centerFontX = (Math.min(selectionMarquee?.startX ?? 0, selectionMarquee?.endX ?? 0) + rectW / 2);
+                    const centerFontY = (Math.min(selectionMarquee?.startY ?? 0, selectionMarquee?.endY ?? 0) + rectH / 2);
+                    const targetScale = Math.max(0.15, Math.min(4.5, Math.min((container.clientWidth * 0.8) / rectW, (container.clientHeight * 0.8) / rectH)));
+                    viewTransform.scale = targetScale;
+                    viewTransform.offsetX = Math.round(container.clientWidth / 2 - centerFontX * targetScale);
+                    viewTransform.offsetY = Math.round(container.clientHeight / 2 + centerFontY * targetScale);
+                    updateZoomLabelUI();
+                    drawEditor();
                 }
-                isDrawing = false;
-                drawEditor();
                 return;
             }
 
-            const glyph = glyphsData[currentChar];
-            hideLiveMetricHUD();
-
-            if (chasseDragState) {
-                chasseDragState = null;
-                isDrawing = false;
-                updateGlyphThumbnail(currentChar);
-                drawEditor();
-                return;
-            }
-
+            // Fin de glissement des rayons de coins d'un rectangle arrondi
             if (cornerDragState) {
                 cornerDragState = null;
-                isDrawing = false;
-                syncRoundRectPanelUI();
                 updateGlyphThumbnail(currentChar);
                 drawEditor();
                 return;
             }
 
-            if (activeTool === 'convert' && isDrawing && selectedNode && selectedNode.handleType === 'convert-drag') {
-                if (!selectedNode.dragged) {
+            // Fin de déplacement des lignes de chasse
+            if (chasseDragState) {
+                chasseDragState = null;
+                updateGlyphThumbnail(currentChar);
+                drawEditor();
+                return;
+            }
+
+            // Fin du glissement de formes (Flèche noire)
+            if (activeTool === 'select' && dragMoveState) {
+                dragMoveState = null;
+                updateGlyphThumbnail(currentChar);
+                drawEditor();
+                return;
+            }
+
+            // Fin du rectangle de sélection (Flèche noire ou Flèche blanche)
+            if (selectionMarquee) {
+                const minX = Math.min(selectionMarquee.startX, selectionMarquee.endX);
+                const maxX = Math.max(selectionMarquee.startX, selectionMarquee.endX);
+                const minY = Math.min(selectionMarquee.startY, selectionMarquee.endY);
+                const maxY = Math.max(selectionMarquee.startY, selectionMarquee.endY);
+
+                if (maxX - minX > 5 || maxY - minY > 5) {
+                    if (activeTool === 'select') {
+                        const hitIndices = [];
+                        glyph.contours.forEach((contour, idx) => {
+                            const box = getBoundingBox(glyph.contours, idx);
+                            if (box && box.maxX >= minX && box.minX <= maxX && box.maxY >= minY && box.minY <= maxY) {
+                                hitIndices.push(idx);
+                            }
+                        });
+                        const expandedHits = expandSelectionWithGroups(glyph.contours, hitIndices);
+                        selectedContours = e && e.shiftKey
+                            ? Array.from(new Set([...selectedContours, ...expandedHits])).sort((a, b) => a - b)
+                            : expandedHits;
+                        activeRoundRectIdx = (selectedContours.length === 1 && glyph.contours[selectedContours[0]]?.roundRectMeta)
+                            ? selectedContours[0]
+                            : null;
+                        syncRoundRectPanelUI();
+                    } else if (activeTool === 'edit') {
+                        const hitNodes = [];
+                        glyph.contours.forEach((contour, cIdx) => {
+                            contour.forEach((pt, pIdx) => {
+                                if (pt.x >= minX && pt.x <= maxX && pt.y >= minY && pt.y <= maxY) {
+                                    hitNodes.push({ contourIdx: cIdx, pointIdx: pIdx });
+                                }
+                            });
+                        });
+                        if (e && e.shiftKey) {
+                            hitNodes.forEach(hn => {
+                                if (!selectedNodes.some(n => n.contourIdx === hn.contourIdx && n.pointIdx === hn.pointIdx)) {
+                                    selectedNodes.push(hn);
+                                }
+                            });
+                        } else {
+                            selectedNodes = hitNodes;
+                        }
+                    }
+                }
+                selectionMarquee = null;
+                drawEditor();
+                return;
+            }
+
+            if (activeTool === 'convert' && isDrawing && selectedNode) {
+                if (!selectedNode.moved) {
                     const pt = glyph.contours[selectedNode.contourIdx][selectedNode.pointIdx];
-                    delete pt.inX;
-                    delete pt.inY;
-                    delete pt.outX;
-                    delete pt.outY;
-                    showToast("Point converti en angle vif.", "info");
-                } else {
-                    showToast("Vecteurs de courbe déployés.", "info");
+                    delete pt.inX; delete pt.inY;
+                    delete pt.outX; delete pt.outY;
                 }
                 isDrawing = false;
                 selectedNode = null;
@@ -5458,50 +5552,36 @@
                 return;
             }
 
-            if (activeTool === 'select' && isDrawing) {
-                if (selectionMarquee) {
-                    const minX = Math.min(selectionMarquee.startX, selectionMarquee.endX);
-                    const maxX = Math.max(selectionMarquee.startX, selectionMarquee.endX);
-                    const minY = Math.min(selectionMarquee.startY, selectionMarquee.endY);
-                    const maxY = Math.max(selectionMarquee.startY, selectionMarquee.endY);
-
-                    if (maxX - minX > 5 || maxY - minY > 5) {
-                        const hitIndices = [];
-                        glyph.contours.forEach((contour, cIdx) => {
-                            const intersects = contour.some(pt => pt.x >= minX && pt.x <= maxX && pt.y >= minY && pt.y <= maxY);
-                            if (intersects) hitIndices.push(cIdx);
-                        });
-                        if (e.shiftKey) {
-                            selectedContours = expandSelectionWithGroups(glyph.contours, [...selectedContours, ...hitIndices]);
-                        } else {
-                            selectedContours = expandSelectionWithGroups(glyph.contours, hitIndices);
-                        }
-                        activeRoundRectIdx = (selectedContours.length === 1 && glyph.contours[selectedContours[0]]?.roundRectMeta)
-                            ? selectedContours[0]
-                            : null;
-                        syncRoundRectPanelUI();
-                    }
-                    selectionMarquee = null;
-                }
-                dragMoveState = null;
+            if (activeTool === 'pen' && isDrawing) {
                 isDrawing = false;
+                drawEditor();
+                return;
+            }
+
+            if (activeTool === 'edit' && isDrawing) {
+                isDrawing = false;
+                dragMoveState = null;
                 updateGlyphThumbnail(currentChar);
                 drawEditor();
                 return;
             }
 
-            if (activeTool === 'freehand' && isDrawing && activeContour.length > 2) {
-                const width = parseInt(document.getElementById('brushWidth').value) || 65;
-                const outline = buildStrokeOutlineFromFreehand(activeContour, width);
-                if (outline.length >= 3) {
+            if (activeTool === 'freehand' && isDrawing) {
+                isDrawing = false;
+                if (activeContour.length >= 3) {
                     saveHistory();
-                    glyph.contours.push(outline);
+                    const width = parseInt(document.getElementById('brushWidth').value) || 65;
+                    const outline = buildStrokeOutlineFromFreehand(activeContour, width);
+                    if (outline.length >= 3) glyph.contours.push(outline);
                     updateGlyphThumbnail(currentChar);
                 }
                 activeContour = [];
+                drawEditor();
+                return;
             }
 
             if ((activeTool === 'rect' || activeTool === 'round-rect' || activeTool === 'circle') && isDrawing && dragStart) {
+                isDrawing = false;
                 const shape = buildShapeContour(activeTool, dragStart, currentMousePos);
                 if (shape.length >= 3) {
                     saveHistory();
@@ -5513,226 +5593,219 @@
                     updateGlyphThumbnail(currentChar);
                 }
                 dragStart = null;
+                drawEditor();
+                return;
             }
 
-            if (activeTool === 'edit' && selectionMarquee) {
-                const minX = Math.min(selectionMarquee.startX, selectionMarquee.endX);
-                const maxX = Math.max(selectionMarquee.startX, selectionMarquee.endX);
-                const minY = Math.min(selectionMarquee.startY, selectionMarquee.endY);
-                const maxY = Math.max(selectionMarquee.startY, selectionMarquee.endY);
-
-                if (maxX - minX > 4 || maxY - minY > 4) {
-                    const hitNodes = [];
-                    glyph.contours.forEach((contour, cIdx) => {
-                        contour.forEach((pt, pIdx) => {
-                            if (pt.x >= minX && pt.x <= maxX && pt.y >= minY && pt.y <= maxY) {
-                                hitNodes.push({ contourIdx: cIdx, pointIdx: pIdx });
-                            }
-                        });
-                    });
-                    if (e.shiftKey) {
-                        hitNodes.forEach(hn => {
-                            if (!selectedNodes.some(n => n.contourIdx === hn.contourIdx && n.pointIdx === hn.pointIdx)) {
-                                selectedNodes.push(hn);
-                            }
-                        });
-                    } else {
-                        selectedNodes = hitNodes;
-                    }
-                }
-                selectionMarquee = null;
-            }
-
-            if (activeTool === 'edit' || activeTool === 'transform' || activeTool === 'skew') {
+            if ((activeTool === 'transform' || activeTool === 'skew') && transformState) {
+                transformState = null;
                 updateGlyphThumbnail(currentChar);
+                drawEditor();
             }
-
-            isDrawing = false;
-            dragMoveState = null;
-            transformState = null;
-            drawEditor();
-        });
-
-        canvas.addEventListener('mouseleave', () => {
-            if (!isDrawing) hideLiveMetricHUD();
-        });
-
-        canvas.addEventListener('dblclick', () => {
-            if (activeTool === 'pen' && activeContour.length >= 3) {
-                closeCurrentContour();
-            }
-        });
-
-        // Zoom avec la molette de la souris sur le plan de travail
-        canvas.addEventListener('wheel', (e) => {
-            e.preventDefault();
-            const screenPos = getEventScreenPos(e);
-            const zoomFactor = e.deltaY < 0 ? 1.12 : (1 / 1.12);
-            zoomAtScreenPoint(screenPos.x, screenPos.y, zoomFactor);
-        }, { passive: false });
-
-        // =========================================================================
-        // 12. IMPORT VECTORIEL SVG / EPS
-        // =========================================================================
-        function handleVectorImport(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const content = ev.target.result;
-                const ext = file.name.split('.').pop().toLowerCase();
-                let rawContours = [];
-
-                if (ext === 'svg') {
-                    rawContours = parseSVGContours(content);
-                } else if (ext === 'eps') {
-                    rawContours = parseEPSContours(content);
-                }
-
-                if (rawContours.length === 0) {
-                    showToast("Aucun tracé vectoriel exploitable trouvé dans ce fichier.", "error");
-                    return;
-                }
-
-                importRawContoursIntoGlyph(rawContours, true, file.name);
-            };
-            reader.readAsText(file);
-            e.target.value = "";
         }
 
-        function parseSVGPathDWithCurves(d) {
+        // =========================================================================
+        // 12. IMPORT VECTORIEL (SVG & EPS) + EXPORT POLICE .OTF (OPENTYPE.JS)
+        // =========================================================================
+        function parseSvgPathDataToContours(dAttr) {
+            if (!dAttr) return [];
+            const tokens = dAttr.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?/g);
+            if (!tokens) return [];
+
             const contours = [];
-            let current = [];
-            let cx = 0, cy = 0, startX = 0, startY = 0;
-
-            const tokens = d.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/g);
-            if (!tokens) return contours;
-
+            let currentContour = [];
             let i = 0;
-            let cmd = '';
-            const num = () => parseFloat(tokens[i++]);
-            const isNum = () => i < tokens.length && !isNaN(parseFloat(tokens[i]));
+            let cmd = 'M';
+            let cx = 0, cy = 0;
+            let startX = 0, startY = 0;
+            let lastCtrlX = null, lastCtrlY = null;
 
-            const pushLinePoint = (x, y) => {
-                current.push({ x, y });
-                cx = x;
-                cy = y;
-            };
+            const isCommand = (tok) => /^[a-zA-Z]$/.test(tok);
+            const nextNum = () => parseFloat(tokens[i++]);
 
-            const pushCubicPoint = (c1x, c1y, c2x, c2y, x, y) => {
-                if (current.length === 0) {
-                    current.push({ x: cx, y: cy });
+            const pushPoint = (x, y) => {
+                const rx = Math.round(x * 10) / 10;
+                const ry = Math.round(y * 10) / 10;
+                if (currentContour.length > 0) {
+                    const last = currentContour[currentContour.length - 1];
+                    if (Math.hypot(last.x - rx, last.y - ry) < 0.05) return;
                 }
-                const prev = current[current.length - 1];
-                prev.outX = c1x;
-                prev.outY = c1y;
-                current.push({
-                    x,
-                    y,
-                    inX: c2x,
-                    inY: c2y
-                });
-                cx = x;
-                cy = y;
+                currentContour.push({ x: rx, y: ry });
             };
 
-            const pushQuadAsCubic = (qx, qy, x, y) => {
-                const c1x = cx + (2 / 3) * (qx - cx);
-                const c1y = cy + (2 / 3) * (qy - cy);
-                const c2x = x + (2 / 3) * (qx - x);
-                const c2y = y + (2 / 3) * (qy - y);
-                pushCubicPoint(c1x, c1y, c2x, c2y, x, y);
+            const appendCubic = (c1x, c1y, c2x, c2y, endX, endY) => {
+                if (currentContour.length === 0) pushPoint(cx, cy);
+                const prev = currentContour[currentContour.length - 1];
+                prev.outX = Math.round(c1x * 10) / 10;
+                prev.outY = Math.round(c1y * 10) / 10;
+                const rx = Math.round(endX * 10) / 10;
+                const ry = Math.round(endY * 10) / 10;
+                currentContour.push({
+                    x: rx,
+                    y: ry,
+                    inX: Math.round(c2x * 10) / 10,
+                    inY: Math.round(c2y * 10) / 10
+                });
+            };
+
+            const finishSubpath = () => {
+                if (currentContour.length >= 3) {
+                    const first = currentContour[0];
+                    const last = currentContour[currentContour.length - 1];
+                    if (Math.hypot(first.x - last.x, first.y - last.y) < 0.5) {
+                        if (last.inX !== undefined) {
+                            first.inX = last.inX;
+                            first.inY = last.inY;
+                        }
+                        currentContour.pop();
+                    }
+                    if (currentContour.length >= 3) {
+                        contours.push(currentContour);
+                    }
+                }
+                currentContour = [];
             };
 
             while (i < tokens.length) {
-                if (isNaN(parseFloat(tokens[i]))) {
+                if (isCommand(tokens[i])) {
                     cmd = tokens[i++];
-                }
-                if (cmd === 'M' || cmd === 'm') {
-                    if (current.length >= 3) contours.push(current);
-                    current = [];
-                    const x = num(), y = num();
-                    cx = cmd === 'm' ? cx + x : x;
-                    cy = cmd === 'm' ? cy + y : y;
-                    startX = cx;
-                    startY = cy;
-                    current.push({ x: cx, y: cy });
-                    cmd = cmd === 'm' ? 'l' : 'L';
-                } else if (cmd === 'L' || cmd === 'l') {
-                    while (isNum()) {
-                        const x = num(), y = num();
-                        pushLinePoint(cmd === 'l' ? cx + x : x, cmd === 'l' ? cy + y : y);
+                    if (cmd === 'Z' || cmd === 'z') {
+                        finishSubpath();
+                        cx = startX;
+                        cy = startY;
+                        lastCtrlX = null;
+                        lastCtrlY = null;
+                        continue;
                     }
-                } else if (cmd === 'H' || cmd === 'h') {
-                    while (isNum()) {
-                        const x = num();
-                        pushLinePoint(cmd === 'h' ? cx + x : x, cy);
-                    }
-                } else if (cmd === 'V' || cmd === 'v') {
-                    while (isNum()) {
-                        const y = num();
-                        pushLinePoint(cx, cmd === 'v' ? cy + y : y);
-                    }
-                } else if (cmd === 'C' || cmd === 'c') {
-                    while (isNum()) {
-                        const x1 = num(), y1 = num(), x2 = num(), y2 = num(), x = num(), y = num();
-                        const ax1 = cmd === 'c' ? cx + x1 : x1;
-                        const ay1 = cmd === 'c' ? cy + y1 : y1;
-                        const ax2 = cmd === 'c' ? cx + x2 : x2;
-                        const ay2 = cmd === 'c' ? cy + y2 : y2;
-                        const ax = cmd === 'c' ? cx + x : x;
-                        const ay = cmd === 'c' ? cy + y : y;
-                        pushCubicPoint(ax1, ay1, ax2, ay2, ax, ay);
-                    }
-                } else if (cmd === 'S' || cmd === 's') {
-                    while (isNum()) {
-                        const x2 = num(), y2 = num(), x = num(), y = num();
-                        const prev = current[current.length - 1];
-                        const ax1 = (prev && prev.inX !== undefined) ? (2 * cx - prev.inX) : cx;
-                        const ay1 = (prev && prev.inY !== undefined) ? (2 * cy - prev.inY) : cy;
-                        const ax2 = cmd === 's' ? cx + x2 : x2;
-                        const ay2 = cmd === 's' ? cy + y2 : y2;
-                        const ax = cmd === 's' ? cx + x : x;
-                        const ay = cmd === 's' ? cy + y : y;
-                        pushCubicPoint(ax1, ay1, ax2, ay2, ax, ay);
-                    }
-                } else if (cmd === 'Q' || cmd === 'q') {
-                    while (isNum()) {
-                        const x1 = num(), y1 = num(), x = num(), y = num();
-                        const aqx = cmd === 'q' ? cx + x1 : x1;
-                        const aqy = cmd === 'q' ? cy + y1 : y1;
-                        const ax = cmd === 'q' ? cx + x : x;
-                        const ay = cmd === 'q' ? cy + y : y;
-                        pushQuadAsCubic(aqx, aqy, ax, ay);
-                    }
-                } else if (cmd === 'T' || cmd === 't') {
-                    while (isNum()) {
-                        const x = num(), y = num();
-                        const ax = cmd === 't' ? cx + x : x;
-                        const ay = cmd === 't' ? cy + y : y;
-                        pushQuadAsCubic(cx, cy, ax, ay);
-                    }
-                } else if (cmd === 'Z' || cmd === 'z') {
-                    if (current.length >= 3) {
-                        const first = current[0];
-                        const last = current[current.length - 1];
-                        if (Math.hypot(first.x - last.x, first.y - last.y) < 0.5) {
-                            if (last.inX !== undefined) {
-                                first.inX = last.inX;
-                                first.inY = last.inY;
-                            }
-                            current.pop();
-                        }
-                        if (current.length >= 3) contours.push(current);
-                    }
-                    current = [];
-                    cx = startX;
-                    cy = startY;
                 } else {
-                    i++;
+                    if (cmd === 'M') cmd = 'L';
+                    else if (cmd === 'm') cmd = 'l';
+                }
+
+                switch (cmd) {
+                    case 'M':
+                    case 'm': {
+                        if (currentContour.length > 0) finishSubpath();
+                        const x = nextNum();
+                        const y = nextNum();
+                        cx = cmd === 'm' ? cx + x : x;
+                        cy = cmd === 'm' ? cy + y : y;
+                        startX = cx;
+                        startY = cy;
+                        pushPoint(cx, cy);
+                        lastCtrlX = null;
+                        lastCtrlY = null;
+                        break;
+                    }
+                    case 'L':
+                    case 'l': {
+                        const x = nextNum();
+                        const y = nextNum();
+                        cx = cmd === 'l' ? cx + x : x;
+                        cy = cmd === 'l' ? cy + y : y;
+                        pushPoint(cx, cy);
+                        lastCtrlX = null;
+                        lastCtrlY = null;
+                        break;
+                    }
+                    case 'H':
+                    case 'h': {
+                        const x = nextNum();
+                        cx = cmd === 'h' ? cx + x : x;
+                        pushPoint(cx, cy);
+                        lastCtrlX = null;
+                        lastCtrlY = null;
+                        break;
+                    }
+                    case 'V':
+                    case 'v': {
+                        const y = nextNum();
+                        cy = cmd === 'v' ? cy + y : y;
+                        pushPoint(cx, cy);
+                        lastCtrlX = null;
+                        lastCtrlY = null;
+                        break;
+                    }
+                    case 'C':
+                    case 'c': {
+                        const x1 = nextNum(), y1 = nextNum();
+                        const x2 = nextNum(), y2 = nextNum();
+                        const x = nextNum(), y = nextNum();
+                        const c1x = cmd === 'c' ? cx + x1 : x1;
+                        const c1y = cmd === 'c' ? cy + y1 : y1;
+                        const c2x = cmd === 'c' ? cx + x2 : x2;
+                        const c2y = cmd === 'c' ? cy + y2 : y2;
+                        const ex = cmd === 'c' ? cx + x : x;
+                        const ey = cmd === 'c' ? cy + y : y;
+                        appendCubic(c1x, c1y, c2x, c2y, ex, ey);
+                        cx = ex; cy = ey;
+                        lastCtrlX = c2x; lastCtrlY = c2y;
+                        break;
+                    }
+                    case 'S':
+                    case 's': {
+                        const x2 = nextNum(), y2 = nextNum();
+                        const x = nextNum(), y = nextNum();
+                        const c1x = lastCtrlX !== null ? (2 * cx - lastCtrlX) : cx;
+                        const c1y = lastCtrlY !== null ? (2 * cy - lastCtrlY) : cy;
+                        const c2x = cmd === 's' ? cx + x2 : x2;
+                        const c2y = cmd === 's' ? cy + y2 : y2;
+                        const ex = cmd === 's' ? cx + x : x;
+                        const ey = cmd === 's' ? cy + y : y;
+                        appendCubic(c1x, c1y, c2x, c2y, ex, ey);
+                        cx = ex; cy = ey;
+                        lastCtrlX = c2x; lastCtrlY = c2y;
+                        break;
+                    }
+                    case 'Q':
+                    case 'q': {
+                        const x1 = nextNum(), y1 = nextNum();
+                        const x = nextNum(), y = nextNum();
+                        const qx = cmd === 'q' ? cx + x1 : x1;
+                        const qy = cmd === 'q' ? cy + y1 : y1;
+                        const ex = cmd === 'q' ? cx + x : x;
+                        const ey = cmd === 'q' ? cy + y : y;
+                        const c1x = cx + (2 / 3) * (qx - cx);
+                        const c1y = cy + (2 / 3) * (qy - cy);
+                        const c2x = ex + (2 / 3) * (qx - ex);
+                        const c2y = ey + (2 / 3) * (qy - ey);
+                        appendCubic(c1x, c1y, c2x, c2y, ex, ey);
+                        cx = ex; cy = ey;
+                        lastCtrlX = qx; lastCtrlY = qy;
+                        break;
+                    }
+                    case 'T':
+                    case 't': {
+                        const x = nextNum(), y = nextNum();
+                        const qx = lastCtrlX !== null ? (2 * cx - lastCtrlX) : cx;
+                        const qy = lastCtrlY !== null ? (2 * cy - lastCtrlY) : cy;
+                        const ex = cmd === 't' ? cx + x : x;
+                        const ey = cmd === 't' ? cy + y : y;
+                        const c1x = cx + (2 / 3) * (qx - cx);
+                        const c1y = cy + (2 / 3) * (qy - cy);
+                        const c2x = ex + (2 / 3) * (qx - ex);
+                        const c2y = ey + (2 / 3) * (qy - ey);
+                        appendCubic(c1x, c1y, c2x, c2y, ex, ey);
+                        cx = ex; cy = ey;
+                        lastCtrlX = qx; lastCtrlY = qy;
+                        break;
+                    }
+                    case 'A':
+                    case 'a': {
+                        nextNum(); nextNum(); nextNum(); nextNum(); nextNum();
+                        const x = nextNum(), y = nextNum();
+                        cx = cmd === 'a' ? cx + x : x;
+                        cy = cmd === 'a' ? cy + y : y;
+                        pushPoint(cx, cy);
+                        lastCtrlX = null; lastCtrlY = null;
+                        break;
+                    }
+                    default:
+                        i++;
+                        break;
                 }
             }
-            if (current.length >= 3) contours.push(current);
+            finishSubpath();
             return contours;
         }
 
@@ -5741,16 +5814,16 @@
             const doc = parser.parseFromString(svgText, "image/svg+xml");
             const contours = [];
 
-            doc.querySelectorAll("path").forEach(path => {
-                const d = path.getAttribute("d");
-                if (d) contours.push(...parseSVGPathDWithCurves(d));
+            doc.querySelectorAll('path').forEach(pathEl => {
+                const d = pathEl.getAttribute('d');
+                if (d) contours.push(...parseSvgPathDataToContours(d));
             });
 
-            doc.querySelectorAll("rect").forEach(rect => {
-                const x = parseFloat(rect.getAttribute("x")) || 0;
-                const y = parseFloat(rect.getAttribute("y")) || 0;
-                const w = parseFloat(rect.getAttribute("width")) || 0;
-                const h = parseFloat(rect.getAttribute("height")) || 0;
+            doc.querySelectorAll('rect').forEach(rectEl => {
+                const x = parseFloat(rectEl.getAttribute('x')) || 0;
+                const y = parseFloat(rectEl.getAttribute('y')) || 0;
+                const w = parseFloat(rectEl.getAttribute('width')) || 0;
+                const h = parseFloat(rectEl.getAttribute('height')) || 0;
                 if (w > 0 && h > 0) {
                     contours.push([
                         { x, y },
@@ -5761,11 +5834,11 @@
                 }
             });
 
-            doc.querySelectorAll("circle, ellipse").forEach(el => {
-                const cx = parseFloat(el.getAttribute("cx")) || 0;
-                const cy = parseFloat(el.getAttribute("cy")) || 0;
-                const rx = parseFloat(el.getAttribute("rx") || el.getAttribute("r")) || 0;
-                const ry = parseFloat(el.getAttribute("ry") || el.getAttribute("r")) || 0;
+            doc.querySelectorAll('circle, ellipse').forEach(el => {
+                const cx = parseFloat(el.getAttribute('cx')) || 0;
+                const cy = parseFloat(el.getAttribute('cy')) || 0;
+                const rx = parseFloat(el.getAttribute('rx') || el.getAttribute('r')) || 0;
+                const ry = parseFloat(el.getAttribute('ry') || el.getAttribute('r')) || 0;
                 if (rx > 0 && ry > 0) {
                     const k = 0.5522847498;
                     const kx = rx * k;
@@ -5779,13 +5852,13 @@
                 }
             });
 
-            doc.querySelectorAll("polygon, polyline").forEach(poly => {
-                const rawPts = (poly.getAttribute("points") || "").trim().split(/[\s,]+/).map(Number);
+            doc.querySelectorAll('polygon, polyline').forEach(polyEl => {
+                const raw = (polyEl.getAttribute('points') || '').trim();
+                if (!raw) return;
+                const nums = raw.split(/[\s,]+/).map(Number).filter(n => !isNaN(n));
                 const pts = [];
-                for (let j = 0; j < rawPts.length - 1; j += 2) {
-                    if (!isNaN(rawPts[j]) && !isNaN(rawPts[j + 1])) {
-                        pts.push({ x: rawPts[j], y: rawPts[j + 1] });
-                    }
+                for (let k = 0; k + 1 < nums.length; k += 2) {
+                    pts.push({ x: nums[k], y: nums[k + 1] });
                 }
                 if (pts.length >= 3) contours.push(pts);
             });
@@ -5796,149 +5869,81 @@
         function parseEPSContours(epsText) {
             const contours = [];
             let current = [];
-            let cx = 0, cy = 0;
             const lines = epsText.split(/\r?\n/);
 
-            lines.forEach(line => {
-                const parts = line.trim().split(/\s+/);
+            for (const rawLine of lines) {
+                const line = rawLine.trim();
+                const parts = line.split(/\s+/);
                 const op = parts[parts.length - 1];
-                if ((op === 'moveto' || op === 'm') && parts.length >= 3) {
+
+                if ((op === 'm' || op === 'moveto') && parts.length >= 3) {
                     if (current.length >= 3) contours.push(current);
-                    cx = parseFloat(parts[0]);
-                    cy = -parseFloat(parts[1]);
-                    current = [{ x: cx, y: cy }];
-                } else if ((op === 'lineto' || op === 'l') && parts.length >= 3) {
-                    cx = parseFloat(parts[0]);
-                    cy = -parseFloat(parts[1]);
-                    current.push({ x: cx, y: cy });
-                } else if ((op === 'curveto' || op === 'c') && parts.length >= 7) {
+                    current = [{ x: parseFloat(parts[0]), y: -parseFloat(parts[1]) }];
+                } else if ((op === 'l' || op === 'lineto') && parts.length >= 3) {
+                    current.push({ x: parseFloat(parts[0]), y: -parseFloat(parts[1]) });
+                } else if ((op === 'c' || op === 'curveto') && parts.length >= 7) {
                     const x1 = parseFloat(parts[0]), y1 = -parseFloat(parts[1]);
                     const x2 = parseFloat(parts[2]), y2 = -parseFloat(parts[3]);
                     const x3 = parseFloat(parts[4]), y3 = -parseFloat(parts[5]);
-                    if (current.length === 0) current.push({ x: cx, y: cy });
-                    const prev = current[current.length - 1];
-                    prev.outX = x1;
-                    prev.outY = y1;
+                    if (current.length > 0) {
+                        current[current.length - 1].outX = x1;
+                        current[current.length - 1].outY = y1;
+                    }
                     current.push({ x: x3, y: y3, inX: x2, inY: y2 });
-                    cx = x3;
-                    cy = y3;
-                } else if (op === 'closepath' || op === 'h' || op === 'fill' || op === 'f') {
+                } else if (op === 'closepath' || op === 'h' || op === 'f' || op === 'S') {
                     if (current.length >= 3) contours.push(current);
                     current = [];
                 }
-            });
+            }
             if (current.length >= 3) contours.push(current);
             return contours;
         }
 
-        // =========================================================================
-        // 13. APERÇU EN DIRECT & CRÉNAGE OPTIQUE
-        // =========================================================================
-        function openPreviewModal() {
-            updateStyleSelectorUI();
-            document.getElementById('previewModal').classList.remove('hidden');
-            renderLivePreview();
-        }
+        function handleVectorImport(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const content = ev.target.result;
+                const isEPS = file.name.toLowerCase().endsWith('.eps') || content.startsWith('%!PS-Adobe');
+                const rawContours = isEPS ? parseEPSContours(content) : parseSVGContours(content);
 
-        function closePreviewModal() {
-            document.getElementById('previewModal').classList.add('hidden');
-        }
-
-        function computeOpticalKerning(leftGlyph, rightGlyph) {
-            if (!leftGlyph || !rightGlyph || leftGlyph.contours.length === 0 || rightGlyph.contours.length === 0) return 0;
-            const b1 = getBoundingBox(leftGlyph.contours);
-            const b2 = getBoundingBox(rightGlyph.contours);
-            if (!b1 || !b2) return 0;
-
-            const rightGap = leftGlyph.advanceWidth - b1.maxX;
-            const leftGap = b2.minX;
-            if (rightGap + leftGap > 140) {
-                return -Math.min(75, Math.round((rightGap + leftGap) * 0.25));
-            }
-            return 0;
-        }
-
-        function renderLivePreview() {
-            const text = document.getElementById('previewTextInput').value || "Typograf";
-            const size = parseInt(document.getElementById('previewSizeRange').value) || 72;
-            const useKern = document.getElementById('autoKerningCheck').checked;
-            const chosenStyle = document.getElementById('previewStyleSelect')?.value || currentStyle;
-            const targetGlyphs = (chosenStyle === currentStyle)
-                ? glyphsData
-                : (fontStyles[chosenStyle]?.glyphs || glyphsData);
-
-            const area = document.getElementById('previewRenderArea');
-            const scale = size / 1000;
-            const baselineY = Math.round(size * 0.85);
-            let cursorX = 20;
-            let svgElements = "";
-
-            for (let i = 0; i < text.length; i++) {
-                const ch = text[i];
-                if (ch === " ") {
-                    cursorX += Math.round(320 * scale);
-                    continue;
+                if (rawContours.length === 0) {
+                    showToast("Aucun tracé vectoriel exploitable trouvé dans ce fichier.", "error");
+                    return;
                 }
-                const g = targetGlyphs[ch];
-                if (g && g.contours.length > 0) {
-                    if (useKern && i > 0 && targetGlyphs[text[i - 1]]) {
-                        cursorX += computeOpticalKerning(targetGlyphs[text[i - 1]], g) * scale;
-                    }
-                    const d = buildSvgPathFromContours(g.contours, true, 0);
-                    svgElements += `<g transform="translate(${cursorX.toFixed(1)}, ${baselineY}) scale(${scale.toFixed(4)})"><path d="${d}" fill="#f8fafc" fill-rule="nonzero"></path></g>`;
-                    cursorX += g.advanceWidth * scale;
-                } else {
-                    svgElements += `<text x="${cursorX.toFixed(1)}" y="${baselineY}" font-size="${size}" fill="#475569" font-family="Inter, sans-serif">${ch}</text>`;
-                    cursorX += size * 0.6;
-                }
-            }
 
-            const totalW = Math.max(400, Math.round(cursorX + 40));
-            const totalH = Math.round(size * 1.25);
-            area.innerHTML = `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}">${svgElements}</svg>`;
+                importRawContoursIntoGlyph(rawContours, true, file.name);
+            };
+            reader.readAsText(file);
+            e.target.value = "";
         }
 
-        // =========================================================================
-        // 14. COMPILATION & EXPORTATION OPENTYPE (.OTF)
-        // =========================================================================
         function exportFontOTF() {
-            if (typeof opentype === 'undefined') {
-                showToast("La bibliothèque OpenType.js n'est pas encore chargée.", "error");
+            if (typeof opentype === "undefined") {
+                showToast("La bibliothèque OpenType.js est en cours de chargement...", "error");
                 return;
             }
 
             try {
                 const notdefPath = new opentype.Path();
-                notdefPath.moveTo(100, 0);
-                notdefPath.lineTo(100, 700);
-                notdefPath.lineTo(500, 700);
-                notdefPath.lineTo(500, 0);
+                notdefPath.moveTo(80, 0);
+                notdefPath.lineTo(80, 700);
+                notdefPath.lineTo(480, 700);
+                notdefPath.lineTo(480, 0);
                 notdefPath.close();
 
-                const notdefGlyph = new opentype.Glyph({
-                    name: '.notdef',
-                    unicode: 0,
-                    advanceWidth: 600,
-                    path: notdefPath
-                });
-
-                const spaceGlyph = new opentype.Glyph({
-                    name: 'space',
-                    unicode: 32,
-                    advanceWidth: 320,
-                    path: new opentype.Path()
-                });
-
-                const glyphs = [notdefGlyph, spaceGlyph];
-                let exportedCount = 0;
+                const otGlyphs = [
+                    new opentype.Glyph({ name: '.notdef', unicode: 0, advanceWidth: 560, path: notdefPath }),
+                    new opentype.Glyph({ name: 'space', unicode: 32, advanceWidth: 320, path: new opentype.Path() })
+                ];
 
                 ALL_CHARS.forEach(ch => {
-                    const data = glyphsData[ch];
+                    const g = glyphsData[ch];
                     const path = new opentype.Path();
 
-                    if (data && data.contours.length > 0) {
-                        exportedCount++;
-                        data.contours.forEach(contour => {
+                    if (g && g.contours.length > 0) {
+                        g.contours.forEach(contour => {
                             if (contour.length < 3) return;
                             path.moveTo(contour[0].x, contour[0].y);
                             for (let i = 0; i < contour.length; i++) {
@@ -5961,11 +5966,11 @@
                         });
                     }
 
-                    glyphs.push(new opentype.Glyph({
-                        name: `uni${ch.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')}`,
+                    otGlyphs.push(new opentype.Glyph({
+                        name: ch,
                         unicode: ch.charCodeAt(0),
-                        advanceWidth: data ? data.advanceWidth : 600,
-                        path
+                        advanceWidth: g ? g.advanceWidth : 600,
+                        path: path
                     }));
                 });
 
@@ -5975,12 +5980,12 @@
                     unitsPerEm: 1000,
                     ascender: fontMetrics.ascender,
                     descender: fontMetrics.descender,
-                    glyphs
+                    glyphs: otGlyphs
                 });
 
-                const styleSuffix = currentStyle === "Regular" ? "" : `-${currentStyle.replace(/\s+/g, '')}`;
-                font.download(`${fontName}${styleSuffix}.otf`);
-                showToast(`Police "${fontName}${styleSuffix}.otf" exportée (${exportedCount} glyphe(s) dessiné(s)).`, "success");
+                const safeStyleSlug = currentStyle.replace(/\s+/g, '');
+                font.download(`${fontName}-${safeStyleSlug}.otf`);
+                showToast(`Police "${fontName}-${safeStyleSlug}.otf" compilée et téléchargée !`, "success");
             } catch (err) {
                 console.error(err);
                 showToast("Erreur lors de la génération du fichier .OTF.", "error");
@@ -5988,7 +5993,214 @@
         }
 
         // =========================================================================
-        // 15. RACCOURCIS CLAVIER (WINDOWS & MAC) & NOTIFICATIONS TOAST
+        // 13. MODALE DE TEST EN DIRECT & CRÉNAGE AUTOMATIQUE
+        // =========================================================================
+        function openPreviewModal() {
+            updateStyleSelectorUI();
+            document.getElementById('previewModal').classList.remove('hidden');
+            renderLivePreview();
+        }
+
+        function closePreviewModal() {
+            document.getElementById('previewModal').classList.add('hidden');
+        }
+
+        function getContourXRangeAtY(contour, yTarget) {
+            let minX = Infinity, maxX = -Infinity;
+            for (let i = 0; i < contour.length; i++) {
+                const p1 = contour[i];
+                const p2 = contour[(i + 1) % contour.length];
+                const steps = 12;
+                for (let s = 0; s <= steps; s++) {
+                    const t = s / steps;
+                    const x = p1.x + (p2.x - p1.x) * t;
+                    const y = p1.y + (p2.y - p1.y) * t;
+                    if (Math.abs(y - yTarget) <= 45) {
+                        minX = Math.min(minX, x);
+                        maxX = Math.max(maxX, x);
+                    }
+                }
+            }
+            return minX <= maxX ? { minX, maxX } : null;
+        }
+
+        function computeOpticalKerning(charLeft, charRight, styleSet = glyphsData) {
+            const gL = styleSet[charLeft];
+            const gR = styleSet[charRight];
+            if (!gL || !gR || gL.contours.length === 0 || gR.contours.length === 0) return 0;
+
+            let minPairGap = Infinity;
+            const targetSideBearing = 55;
+
+            for (let y = fontMetrics.descender + 40; y <= fontMetrics.ascender; y += 60) {
+                let rightMostL = -Infinity;
+                let leftMostR = Infinity;
+
+                gL.contours.forEach(c => {
+                    const r = getContourXRangeAtY(c, y);
+                    if (r) rightMostL = Math.max(rightMostL, r.maxX);
+                });
+                gR.contours.forEach(c => {
+                    const r = getContourXRangeAtY(c, y);
+                    if (r) leftMostR = Math.min(leftMostR, r.minX);
+                });
+
+                if (rightMostL > -Infinity && leftMostR < Infinity) {
+                    const gap = (gL.advanceWidth - rightMostL) + leftMostR;
+                    minPairGap = Math.min(minPairGap, gap);
+                }
+            }
+
+            if (minPairGap < Infinity) {
+                const adjustment = Math.round(targetSideBearing - minPairGap);
+                return Math.max(-140, Math.min(60, adjustment));
+            }
+            return 0;
+        }
+
+        function renderLivePreview() {
+            const text = document.getElementById('previewTextInput').value || "Typograf";
+            const fontSize = parseInt(document.getElementById('previewSizeRange').value) || 72;
+            const useKerning = document.getElementById('autoKerningCheck').checked;
+            const selectedPreviewStyle = document.getElementById('previewStyleSelect')?.value || currentStyle;
+            const activeSet = (selectedPreviewStyle === currentStyle)
+                ? glyphsData
+                : (fontStyles[selectedPreviewStyle]?.glyphs || glyphsData);
+            const area = document.getElementById('previewRenderArea');
+
+            let cursorX = 30;
+            const baselineY = 820;
+            let pathsHtml = "";
+
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (ch === " ") {
+                    cursorX += 300;
+                    continue;
+                }
+                const g = activeSet[ch];
+                if (i > 0 && useKerning) {
+                    cursorX += computeOpticalKerning(text[i - 1], ch, activeSet);
+                }
+
+                if (g && g.contours.length > 0) {
+                    const d = buildSvgPathFromContours(g.contours, true, baselineY);
+                    pathsHtml += `<g transform="translate(${cursorX}, 0)"><path d="${d}" fill="currentColor" fill-rule="nonzero"/></g>`;
+                    cursorX += g.advanceWidth;
+                } else {
+                    const fallbackW = g ? g.advanceWidth : 520;
+                    pathsHtml += `<text x="${cursorX + fallbackW * 0.5}" y="${baselineY}" text-anchor="middle" font-size="680" font-weight="600" fill="currentColor" opacity="0.22">${ch}</text>`;
+                    cursorX += fallbackW;
+                }
+            }
+
+            const totalWidth = Math.max(400, cursorX + 40);
+            const scale = fontSize / 700;
+
+            area.innerHTML = `
+                <svg width="${Math.round(totalWidth * scale)}" height="${Math.round(1150 * scale)}" viewBox="0 0 ${totalWidth} 1150" class="text-white shrink-0">
+                    <line x1="0" y1="${baselineY}" x2="${totalWidth}" y2="${baselineY}" stroke="rgba(16, 185, 129, 0.25)" stroke-width="4" stroke-dasharray="12 8"/>
+                    ${pathsHtml}
+                </svg>
+            `;
+        }
+
+        // =========================================================================
+        // 14. INFOBULLES INTELLIGENTES (CONTENEUR EXTERNE AU CANVAS + WIN/MAC)
+        // =========================================================================
+        const customTooltip = document.getElementById('customTooltip');
+        const customTooltipText = document.getElementById('customTooltipText');
+        const customTooltipShortcut = document.getElementById('customTooltipShortcut');
+        let currentTooltipTarget = null;
+
+        function formatShortcutForPlatform(rawShortcut) {
+            if (!rawShortcut) return "";
+            const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+            if (isMac) {
+                return rawShortcut.replace(/Ctrl\/⌘\+/g, "⌘").replace(/Ctrl\+/g, "⌘");
+            }
+            return rawShortcut.replace(/Ctrl\/⌘\+/g, "Ctrl+");
+        }
+
+        function initSmartTooltips() {
+            const elements = document.querySelectorAll('[title], [data-tooltip]');
+            elements.forEach(el => {
+                if (el.closest('#canvasContainer')) return;
+                const rawTitle = el.getAttribute('title');
+                if (rawTitle) {
+                    const match = rawTitle.match(/^(.*?)\s*\(([^()]+)\)$/);
+                    if (match) {
+                        el.dataset.tooltip = match[1].trim();
+                        el.dataset.shortcut = match[2].trim();
+                    } else {
+                        el.dataset.tooltip = rawTitle.trim();
+                    }
+                    el.removeAttribute('title');
+                }
+            });
+        }
+
+        function showTooltipFor(target) {
+            if (!target || !target.dataset.tooltip) return;
+            currentTooltipTarget = target;
+            customTooltipText.innerText = target.dataset.tooltip;
+
+            const shortcut = formatShortcutForPlatform(target.dataset.shortcut || "");
+            if (shortcut) {
+                customTooltipShortcut.innerText = shortcut;
+                customTooltipShortcut.classList.remove('hidden');
+            } else {
+                customTooltipShortcut.classList.add('hidden');
+            }
+
+            customTooltip.classList.remove('hidden');
+            const rect = target.getBoundingClientRect();
+            const ttRect = customTooltip.getBoundingClientRect();
+
+            let left = rect.left + rect.width / 2 - ttRect.width / 2;
+            let top = rect.bottom + 8;
+
+            if (rect.left < 70 && rect.width < 60 && rect.top > 56) {
+                left = rect.right + 10;
+                top = rect.top + rect.height / 2 - ttRect.height / 2;
+            }
+
+            left = Math.max(8, Math.min(window.innerWidth - ttRect.width - 8, left));
+            if (top + ttRect.height > window.innerHeight - 8) {
+                top = Math.max(8, rect.top - ttRect.height - 8);
+            }
+
+            customTooltip.style.left = `${Math.round(left)}px`;
+            customTooltip.style.top = `${Math.round(top)}px`;
+        }
+
+        function hideTooltip() {
+            currentTooltipTarget = null;
+            customTooltip.classList.add('hidden');
+        }
+
+        document.addEventListener('mouseover', (e) => {
+            const target = e.target.closest('[data-tooltip], [title]');
+            if (!target || target.closest('#canvasContainer')) {
+                if (!target) hideTooltip();
+                return;
+            }
+            if (target.hasAttribute('title')) {
+                initSmartTooltips();
+            }
+            showTooltipFor(target);
+        });
+
+        document.addEventListener('mouseout', (e) => {
+            if (currentTooltipTarget && (!e.relatedTarget || !currentTooltipTarget.contains(e.relatedTarget))) {
+                hideTooltip();
+            }
+        });
+
+        document.addEventListener('mousedown', () => hideTooltip(), true);
+
+        // =========================================================================
+        // 15. NOTIFICATIONS TOAST & RACCOURCIS CLAVIER (WINDOWS + MAC)
         // =========================================================================
         function showToast(message, type = "info") {
             const container = document.getElementById('toastContainer');
@@ -5997,26 +6209,26 @@
                 error: "bg-rose-600/95 border-rose-400 text-white",
                 info: "bg-slate-800/95 border-slate-600 text-slate-100"
             };
-            const el = document.createElement('div');
-            el.className = `px-4 py-2.5 rounded-xl border shadow-xl text-xs font-medium backdrop-blur transition-all duration-300 ${colors[type] || colors.info}`;
-            el.innerText = message;
-            container.appendChild(el);
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-2.5 rounded-xl border text-xs font-medium shadow-2xl transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerText = message;
+            container.appendChild(toast);
             setTimeout(() => {
-                el.style.opacity = "0";
-                setTimeout(() => el.remove(), 300);
-            }, 3200);
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
         }
 
         document.addEventListener('paste', (e) => {
-            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-            if (e.clipboardData) {
-                e.preventDefault();
-                pasteGlyph(e.clipboardData);
-            }
+            const tag = document.activeElement?.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+            e.preventDefault();
+            pasteGlyph(e.clipboardData);
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            const tag = document.activeElement?.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
             if (e.code === 'Space' && !e.repeat) {
                 e.preventDefault();
@@ -6025,24 +6237,20 @@
                 return;
             }
 
-            if (e.key === 'Alt' && activeTool === 'zoom' && !panDragState) {
-                canvas.style.cursor = 'zoom-out';
-            }
-
-            const mod = e.ctrlKey || e.metaKey;
+            const isMod = e.ctrlKey || e.metaKey;
             const key = e.key.toLowerCase();
 
-            if (mod && key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); return; }
-            if ((mod && key === 'y') || (mod && e.shiftKey && key === 'z')) { e.preventDefault(); redo(); return; }
-            if (mod && key === 's') { e.preventDefault(); saveProject(); return; }
-            if (mod && key === 'o') { e.preventDefault(); openProjectDialog(); return; }
-            if (mod && key === 'i') { e.preventDefault(); document.getElementById('vectorImportInput').click(); return; }
-            if (mod && key === 'e') { e.preventDefault(); exportFontOTF(); return; }
-            if (mod && key === 'c') { e.preventDefault(); copyGlyph(); return; }
-            if (mod && key === 'v') { return; }
-            if (mod && key === 'a') { e.preventDefault(); selectAllElements(); return; }
-            if (mod && key === 'g' && !e.shiftKey) { e.preventDefault(); groupSelectedObjects(); return; }
-            if (mod && key === 'g' && e.shiftKey) { e.preventDefault(); ungroupSelectedObjects(); return; }
+            if (isMod && key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); return; }
+            if ((isMod && key === 'y') || (isMod && e.shiftKey && key === 'z')) { e.preventDefault(); redo(); return; }
+            if (isMod && key === 's') { e.preventDefault(); saveProject(); return; }
+            if (isMod && key === 'o') { e.preventDefault(); openProjectDialog(); return; }
+            if (isMod && key === 'i') { e.preventDefault(); document.getElementById('vectorImportInput').click(); return; }
+            if (isMod && key === 'e') { e.preventDefault(); exportFontOTF(); return; }
+            if (isMod && key === 'c') { e.preventDefault(); copyGlyph(); return; }
+            if (isMod && key === 'v') { return; }
+            if (isMod && key === 'a') { e.preventDefault(); selectAllElements(); return; }
+            if (isMod && !e.shiftKey && key === 'g') { e.preventDefault(); groupSelectedObjects(); return; }
+            if (isMod && e.shiftKey && key === 'g') { e.preventDefault(); ungroupSelectedObjects(); return; }
 
             if (e.key === 'Delete' || e.key === 'Backspace') {
                 e.preventDefault();
@@ -6051,23 +6259,27 @@
             }
 
             if (e.key === 'Enter' && activeTool === 'pen' && activeContour.length >= 3) {
-                e.preventDefault();
                 closeCurrentContour();
                 return;
             }
 
             if (e.key === 'Escape') {
+                closeAllMenus();
+                closePenFlyout();
+                closeShapeFlyout();
+                closeTransformFlyout();
+                closeDuplicatePopover();
+                closeObjectTransformModal();
                 deselectAllElements();
                 return;
             }
 
-            if (e.key === '+' || e.key === '=') { setTool('pen-add'); return; }
-            if (e.key === '-' || e.key === '_') { setTool('pen-remove'); return; }
-
-            if (!mod) {
+            if (!isMod) {
                 if (key === 'v') setTool('select');
                 else if (key === 'a') setTool('edit');
                 else if (key === 'p') setTool('pen');
+                else if (e.key === '+' || e.key === '=') setTool('pen-add');
+                else if (e.key === '-' || e.key === '_') setTool('pen-remove');
                 else if (key === 'c') setTool('convert');
                 else if (key === 'b') setTool('freehand');
                 else if (key === 'r') setTool('rect');
@@ -6086,102 +6298,44 @@
                 isSpacePanning = false;
                 if (!panDragState) {
                     if (activeTool === 'hand') canvas.style.cursor = 'grab';
-                    else if (activeTool === 'zoom') canvas.style.cursor = e.altKey ? 'zoom-out' : 'zoom-in';
+                    else if (activeTool === 'zoom') canvas.style.cursor = 'zoom-in';
                     else if (activeTool === 'select' || activeTool === 'edit') canvas.style.cursor = 'default';
                     else canvas.style.cursor = 'crosshair';
                 }
             }
-            if (e.key === 'Alt' && activeTool === 'zoom' && !panDragState) {
-                canvas.style.cursor = 'zoom-in';
-            }
         });
 
         // =========================================================================
-        // 16. INFOBULLES PERSONNALISÉES AU SURVOL DES OUTILS (COMPATIBLE IFRAME)
+        // 16. DÉMARRAGE DU STUDIO
         // =========================================================================
-        function setupToolTooltips() {
-            const tooltip = document.getElementById('customTooltip');
-            const tooltipText = document.getElementById('customTooltipText');
-            const tooltipShortcut = document.getElementById('customTooltipShortcut');
-            if (!tooltip || !tooltipText || !tooltipShortcut) return;
+        canvas.addEventListener('mousedown', handleCanvasDown);
+        window.addEventListener('mousemove', handleCanvasMove);
+        window.addEventListener('mouseup', handleCanvasUp);
+        canvas.addEventListener('wheel', handleCanvasWheel, { passive: false });
 
-            document.querySelectorAll('aside [title], header [title], section [title]').forEach(el => {
-                if (el.classList.contains('glyph-cell')) return;
-                const rawTitle = el.getAttribute('title');
-                if (!rawTitle) return;
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); handleCanvasDown(e); }, { passive: false });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); handleCanvasMove(e); }, { passive: false });
+        canvas.addEventListener('touchend', (e) => { e.preventDefault(); handleCanvasUp(e); }, { passive: false });
 
-                el.dataset.tooltip = rawTitle;
-                el.removeAttribute('title');
+        window.addEventListener('resize', resizeCanvas);
 
-                el.addEventListener('mouseenter', () => {
-                    const text = el.dataset.tooltip;
-                    if (!text) return;
-
-                    const match = text.match(/^(.*?)\s*\(([^)]+)\)$/);
-                    if (match) {
-                        tooltipText.textContent = match[1].trim();
-                        tooltipShortcut.textContent = match[2].trim();
-                        tooltipShortcut.classList.remove('hidden');
-                    } else {
-                        tooltipText.textContent = text;
-                        tooltipShortcut.textContent = '';
-                        tooltipShortcut.classList.add('hidden');
-                    }
-
-                    tooltip.classList.remove('hidden');
-                    const rect = el.getBoundingClientRect();
-                    const tipW = tooltip.offsetWidth || 160;
-                    const tipH = tooltip.offsetHeight || 28;
-
-                    let left = rect.right + 10;
-                    let top = rect.top + (rect.height - tipH) / 2;
-
-                    if (rect.top < 70 || left + tipW > window.innerWidth - 10) {
-                        left = Math.max(8, Math.min(window.innerWidth - tipW - 8, rect.left + (rect.width - tipW) / 2));
-                        top = rect.bottom + 8;
-                    }
-
-                    if (top + tipH > window.innerHeight - 8) {
-                        top = Math.max(8, rect.top - tipH - 8);
-                    }
-
-                    tooltip.style.left = `${Math.round(left)}px`;
-                    tooltip.style.top = `${Math.round(top)}px`;
-                });
-
-                el.addEventListener('mouseleave', () => {
-                    tooltip.classList.add('hidden');
-                });
-
-                el.addEventListener('pointerdown', () => {
-                    tooltip.classList.add('hidden');
-                });
+        applyTheme(currentTheme);
+        applyAccentColor(currentAccent);
+        applyModelFontStyle(currentModelFont);
+        initSmartTooltips();
+        initGlyphsData();
+        renderGlyphGrid();
+        selectGlyph("A");
+        resizeCanvas();
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                ghostMetricsCache = {};
+                glyphWidthCache = {};
+                syncDefaultAdvanceWidths();
+                renderGlyphGrid();
+                drawEditor();
             });
         }
-
-        // =========================================================================
-        // 17. DÉMARRAGE DU STUDIO
-        // =========================================================================
-        window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('DOMContentLoaded', () => {
-            applyTheme(currentTheme);
-            applyAccentColor(currentAccent);
-            applyModelFontStyle(currentModelFont);
-            initGlyphsData();
-            setupToolTooltips();
-            selectGlyph("A");
-            resizeCanvas();
-
-            if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(() => {
-                    ghostMetricsCache = {};
-                    glyphWidthCache = {};
-                    syncDefaultAdvanceWidths();
-                    renderGlyphGrid();
-                    drawEditor();
-                });
-            }
-        });
     </script>
 </body>
 </html>
